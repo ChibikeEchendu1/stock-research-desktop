@@ -23,6 +23,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [AI research chat](docs/features/workspace/03b-ai-research-chat.md) | Cited answers from team research and labeled web results, privacy rules and service requirements |
 | [Data protection and recovery](docs/features/workspace/04-data-protection-and-recovery.md) | Encryption, offline limits, backups, deletion recovery and export |
 | [Company and leadership profile](docs/features/business/05-company-and-leadership-profile.md) | Leaders, history, the shared product list, catalysts, trends and target markets |
+| [Operations and supply chain](docs/features/business/06-operations-and-supply-chain.md) | Production, sales channels, supplier and commodity dependencies, R&D and IP |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.
