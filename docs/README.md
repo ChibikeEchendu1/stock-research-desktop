@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**21 of 23 specifications approved.** Next: **19, Research dashboard and chart notes**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**22 of 23 specifications approved.** Next: **20, Research reports**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -61,7 +61,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 
 | ID | Feature | What the researcher can do | Steps |
 |---|---|---|---|
-| 19 | Research dashboard and chart notes | Explore linked charts and trends, trace figures to their inputs and record observations about price charts. | 3, 99 |
+| 19 | [Research dashboard and chart notes](features/reviewing/19-research-dashboard-and-chart-notes.md) | Default dashboard with personal layouts, figure tracing, a since-last-visit panel, a price chart with labeled overlays, and dated chart notes. **Approved.** | 3, 99 |
 | 20 | Research reports | Produce a dated executive summary and define a possible detailed export with evidence, assumptions and limitations. | 5-6 |
 
 ## Review standard
