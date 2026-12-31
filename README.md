@@ -25,6 +25,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Company and leadership profile](docs/features/business/05-company-and-leadership-profile.md) | Leaders, history, the shared product list, catalysts, trends and target markets |
 | [Operations and supply chain](docs/features/business/06-operations-and-supply-chain.md) | Production, sales channels, supplier and commodity dependencies, R&D and IP |
 | [Risk and disclosure review](docs/features/business/07-risk-and-disclosure-review.md) | Shared risk list, legal and regulatory risks, and side-by-side filing comparison |
+| [Competition and strategy](docs/features/business/08-competition-and-strategy.md) | Linked competitors, comparison grids, Five Forces, life cycle, growth-share matrix, SWOT and acquisitions |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.

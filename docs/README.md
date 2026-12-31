@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**10 of 23 specifications approved.** Next: **08, Competition and strategy**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**11 of 23 specifications approved.** Next: **09, Market size and exposure**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -35,7 +35,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | 05 | [Company and leadership profile](features/business/05-company-and-leadership-profile.md) | Leaders and board, history timeline, shared product list, catalysts with outcomes, trends and target markets. **Approved.** | 12-17 |
 | 06 | [Operations and supply chain](features/business/06-operations-and-supply-chain.md) | Production, sales channels, shared supplier list with dependency levels, commodities, R&D and IP notes. **Approved.** | 19-23 |
 | 07 | [Risk and disclosure review](features/business/07-risk-and-disclosure-review.md) | Shared risk list with severity and likelihood; legal, regulatory and ethics risks; side-by-side SEC filing comparison. **Approved.** | 24-27 |
-| 08 | Competition and strategy | Compare competitors, customer experience, hiring, culture and sales; assess market position, product maturity, acquisitions and other strategic risks. | 18, 28-40 |
+| 08 | [Competition and strategy](features/business/08-competition-and-strategy.md) | Linked competitor profiles, comparison grids, structured frameworks, acquisitions and strategy notes. **Approved.** | 18, 28-40 |
 
 ## Measuring the business
 
