@@ -21,6 +21,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Sources and evidence](docs/features/workspace/03-sources-and-evidence.md) | Citations for every number, estimate and assumption labels, uploads and a starter directory of official sources |
 | [Financial data providers](docs/features/workspace/03a-financial-data-providers.md) | Sourced provider comparison, license-aware imports, freshness and failure handling |
 | [AI research chat](docs/features/workspace/03b-ai-research-chat.md) | Cited answers from team research and labeled web results, privacy rules and service requirements |
+| [Data protection and recovery](docs/features/workspace/04-data-protection-and-recovery.md) | Encryption, offline limits, backups, deletion recovery and export |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.

@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**6 of 23 specifications approved.** Next: **04, Data protection and recovery**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**7 of 23 specifications approved.** Next: **05, Company and leadership profile**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -26,7 +26,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | 03 | [Sources and evidence](features/workspace/03-sources-and-evidence.md) | Cite dated sources for each number and note, label estimates and assumptions, and find places to look. **Approved.** | 11, 41, 71 |
 | 03A | [Financial data providers](features/workspace/03a-financial-data-providers.md) | Compare providers, import with previews, enforce license terms, and handle freshness, conflicts and outages. **Approved.** | New |
 | 03B | [AI research chat](features/workspace/03b-ai-research-chat.md) | Ask cited questions about the open company, with labeled web results and no edits to research. **Approved.** | New |
-| 04 | Data protection and recovery | Decide how to protect saved research, back it up and restore it without losing work. | 7 |
+| 04 | [Data protection and recovery](features/workspace/04-data-protection-and-recovery.md) | Encryption, sign-in, offline limits, access removal, deletion recovery, backups and export. **Approved.** | 7 |
 
 ## Understanding the business
 
