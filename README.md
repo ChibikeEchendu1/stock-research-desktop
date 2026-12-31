@@ -29,6 +29,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Market size and exposure](docs/features/measuring/09-market-size-and-exposure.md) | Market size, growth and share; revenue by country, industry, product and currency |
 | [Unit economics and customers](docs/features/measuring/10-unit-economics-and-customers.md) | Price and volume, materials cost and margin, lifetime value and customer concentration |
 | [Ownership and workforce](docs/features/measuring/11-ownership-and-workforce.md) | Shareholders, insider trades, headcount, turnover, hiring and employee ratings |
+| [Operating trends and milestones](docs/features/measuring/12-operating-trends-and-milestones.md) | Operating metrics, economic indicators, long-term trends, social followers and milestones |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.
