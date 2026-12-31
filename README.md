@@ -19,6 +19,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Team collaboration](docs/features/workspace/01a-team-collaboration.md) | Per-company permissions, who changed each field, conflict resolution, private drafts and discussions |
 | [Guided research and progress](docs/features/workspace/02-guided-research-and-progress.md) | Topic statuses, how progress is calculated and how teammates resume and review research |
 | [Sources and evidence](docs/features/workspace/03-sources-and-evidence.md) | Citations for every number, estimate and assumption labels, uploads and a starter directory of official sources |
+| [Financial data providers](docs/features/workspace/03a-financial-data-providers.md) | Sourced provider comparison, license-aware imports, freshness and failure handling |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.

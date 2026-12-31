@@ -11,6 +11,7 @@
 | Version history | Record each save's author, time and field changes. Keep earlier versions and warn about conflicting edits. Only an Owner with company access can restore a version, as a new save with a required reason. |
 | [Research progress](features/workspace/02-guided-research-and-progress.md) | Share topic status per company with attribution. Use Not started, In progress, Ready for review, Complete and Not applicable (reason required). Any Editor or Owner may mark Complete. Editing a Complete topic keeps it Complete with an **Edited since complete** flag. Count research topics only, overall and by area, excluding Not applicable and rounding down. No assignments; coordinate in comments. |
 | [Sources and evidence](features/workspace/03-sources-and-evidence.md) | Every number is Sourced, an Estimate, an Assumption or Calculated; estimates and assumptions need an explanation. Missing evidence warns but never blocks status. Keep dated links with locations and optional uploaded files under company access; no automatic page copies. First-hand team observations are valid sources. Ship an original, release-verified starter directory; Editors and Owners add team links and only Owners retire them. |
+| [Data providers](features/workspace/03a-financial-data-providers.md) | Start with SEC EDGAR and OpenFIGI. Shortlist Twelve Data and EODHD for global profiles, statements and prices, chosen after written confirmation of terms. A shared team service holds provider keys and makes all provider calls. Save provider data only where terms allow; otherwise cache it for the permitted period. Enforce recorded entitlements, including on export. |
 | Offline work | Keep local drafts private. Recheck access, compare against the latest version and require explicit review before sharing on reconnect. |
 | Company identity | Share a company profile across listings. Keep ticker, exchange and trading currency specific to each listing. Allow manual profiles marked unverified until confirmed. |
 | Financial data | Integrate directly with financial data providers. Search by company name or ticker and show team results separately from provider matches in the same view. |
@@ -20,7 +21,7 @@
 
 | Review | Questions to resolve |
 |---|---|
-| 03A · Financial data providers | Which providers cover the target markets? What can the team retrieve, cache and share under the applicable terms? |
+| Global data provider | Twelve Data or EODHD, after confirming seats, storage, attribution, exchange fees and distribution rights in writing. |
 | 03B · AI research chat | What evidence may be sent to a service, where may it be processed, and who can access chat history? |
 | 04 · Data protection | How long may offline access last? How will the team protect, retain and recover drafts, research and revision history? |
 | Technical approach | Qt 6, Qt WebEngine, Qt WebChannel, TypeScript and SQLite are candidates, not selections. Shared storage and synchronization design remain open. |

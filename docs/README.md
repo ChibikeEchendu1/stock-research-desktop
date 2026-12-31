@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**4 of 23 specifications approved.** Next: **03A, Financial data providers**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**5 of 23 specifications approved.** Next: **03B, AI research chat**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -24,7 +24,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | 01A | [Team collaboration](features/workspace/01a-team-collaboration.md) | Review attributed changes, resolve conflicts, discuss records and share offline drafts. **Approved.** | New |
 | 02 | [Guided research and progress](features/workspace/02-guided-research-and-progress.md) | Navigate topics, track shared status, measure progress by area and resume where you left off. **Approved.** | 2, 8-10 |
 | 03 | [Sources and evidence](features/workspace/03-sources-and-evidence.md) | Cite dated sources for each number and note, label estimates and assumptions, and find places to look. **Approved.** | 11, 41, 71 |
-| 03A | Financial data providers | Compare providers, define permitted lookup and data use, and handle matching, freshness, attribution and outages. | New |
+| 03A | [Financial data providers](features/workspace/03a-financial-data-providers.md) | Compare providers, import with previews, enforce license terms, and handle freshness, conflicts and outages. **Approved.** | New |
 | 03B | AI research chat | Ask questions about the open company and verify answers against accessible sources without changing research. | New |
 | 04 | Data protection and recovery | Decide how to protect saved research, back it up and restore it without losing work. | 7 |
 
