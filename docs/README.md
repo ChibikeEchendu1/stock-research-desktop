@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**15 of 23 specifications approved.** Next: **13, Stock details and peer comparison**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**16 of 23 specifications approved.** Next: **14, Financial history and red flags**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -50,7 +50,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 
 | ID | Feature | What the researcher can do | Steps |
 |---|---|---|---|
-| 13 | Stock details and peer comparison | Compare dated stock information, revenue and earnings growth, margins and valuation multiples across peers. | 72, 74-78 |
+| 13 | [Stock details and peer comparison](features/financial/13-stock-details-and-peer-comparison.md) | Dated stock figures and enterprise value, peer growth and margins, seven valuation multiples with not-meaningful rules, and median-headline peer summaries. **Approved.** | 72, 74-78 |
 | 14 | Financial history and red flags | Compare guidance with results, inspect historical performance and seasonality, and flag accounting or audit concerns. | 73, 79-86, 98, 100 |
 | 15 | Forecasts and linked statements | Model revenue, income, balance sheet, deferred revenue and cash flows; reconcile quarterly and annual views. | 87-92 |
 | 16 | Earnings and revenue valuations | Explore how different earnings and revenue multiples affect scenario estimates. | 93-94 |
