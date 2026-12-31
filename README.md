@@ -33,6 +33,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Stock details and peer comparison](docs/features/financial/13-stock-details-and-peer-comparison.md) | Dated stock figures, peer growth and margins, valuation multiples and median-based peer summaries |
 | [Financial history and red flags](docs/features/financial/14-financial-history-and-red-flags.md) | Multi-year history, guidance track record, seasonality and accounting red flags |
 | [Forecasts and linked statements](docs/features/financial/15-forecasts-and-linked-statements.md) | Driver-based linked forecasts, scenarios, reference versions and guidance comparison |
+| [Earnings and revenue valuations](docs/features/financial/16-earnings-and-revenue-valuations.md) | Multiple-based scenario estimates with referenced multiples, discounted to today |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.
