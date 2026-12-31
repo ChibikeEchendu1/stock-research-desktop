@@ -27,6 +27,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Risk and disclosure review](docs/features/business/07-risk-and-disclosure-review.md) | Shared risk list, legal and regulatory risks, and side-by-side filing comparison |
 | [Competition and strategy](docs/features/business/08-competition-and-strategy.md) | Linked competitors, comparison grids, Five Forces, life cycle, growth-share matrix, SWOT and acquisitions |
 | [Market size and exposure](docs/features/measuring/09-market-size-and-exposure.md) | Market size, growth and share; revenue by country, industry, product and currency |
+| [Unit economics and customers](docs/features/measuring/10-unit-economics-and-customers.md) | Price and volume, materials cost and margin, lifetime value and customer concentration |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.

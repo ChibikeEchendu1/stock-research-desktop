@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**12 of 23 specifications approved.** Next: **10, Unit economics and customers**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**13 of 23 specifications approved.** Next: **11, Ownership and workforce**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -42,7 +42,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | ID | Feature | What the researcher can do | Steps |
 |---|---|---|---|
 | 09 | [Market size and exposure](features/measuring/09-market-size-and-exposure.md) | Dated market-size ranges, growth, share, yearly revenue mix, World Bank country context and currency exposure. **Approved.** | 42-48 |
-| 10 | Unit economics and customers | Relate price and volume to input costs, inventory, incentives, customer lifetime value and concentration. | 49-54 |
+| 10 | [Unit economics and customers](features/measuring/10-unit-economics-and-customers.md) | Price and volume checks, bill of materials and materials margin, inventory, incentives, lifetime value and customer concentration. **Approved.** | 49-54 |
 | 11 | Ownership and workforce | Track shareholders, insider activity, headcount, turnover, hiring and employee assessments of leadership. | 55-61 |
 | 12 | Operating trends and milestones | Review cycles, structural trends, active users, audience growth, milestones and company-specific metrics over time. | 62-70 |
 
