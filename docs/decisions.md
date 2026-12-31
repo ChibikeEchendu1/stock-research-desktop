@@ -15,14 +15,14 @@
 | Offline work | Keep local drafts private. Recheck access, compare against the latest version and require explicit review before sharing on reconnect. |
 | Company identity | Share a company profile across listings. Keep ticker, exchange and trading currency specific to each listing. Allow manual profiles marked unverified until confirmed. |
 | Financial data | Integrate directly with financial data providers. Search by company name or ticker and show team results separately from provider matches in the same view. |
-| AI research chat | Answer questions about the selected company with inspectable sources. Report missing evidence. Do not edit research. |
+| [AI research chat](features/workspace/03b-ai-research-chat.md) | Answer questions about the selected company with inspectable sources; report missing evidence; never edit research or recommend trades. Use a cloud AI service called only through the shared team service. Read saved research and files plus web search labeled separately. Send provider data only where terms allow. Editors and Owners only. Conversations are private with optional sharing, kept until deleted within an Owner-set team maximum. |
 
 ## Open decisions
 
 | Review | Questions to resolve |
 |---|---|
 | Global data provider | Twelve Data or EODHD, after confirming seats, storage, attribution, exchange fees and distribution rights in writing. |
-| 03B · AI research chat | What evidence may be sent to a service, where may it be processed, and who can access chat history? |
+| AI and web search services | Select services meeting the 03B requirements: no training on team data, stated retention and processing location, and business terms. |
 | 04 · Data protection | How long may offline access last? How will the team protect, retain and recover drafts, research and revision history? |
 | Technical approach | Qt 6, Qt WebEngine, Qt WebChannel, TypeScript and SQLite are candidates, not selections. Shared storage and synchronization design remain open. |
 | Feature reviews | Decide data entry and imports, model assumptions and report formats within the relevant specifications. |
