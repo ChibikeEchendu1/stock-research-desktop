@@ -1,0 +1,373 @@
+# 00 | App foundations
+
+**In review · Design only · 31 December 2026**
+
+[Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
+
+**The central promise:** a researcher always knows which team and company they are viewing, whether their work is private or shared, and how to recover it. Opening a second window, losing connectivity or installing an update must not change any of those answers silently.
+
+This is a design for review, not approval to implement. [01](../../features/workspace/01-company-workspace.md), [01A](../../features/workspace/01a-team-collaboration.md), [02](../../features/workspace/02-guided-research-and-progress.md), [03](../../features/workspace/03-sources-and-evidence.md), [03A](../../features/workspace/03a-financial-data-providers.md), [03B](../../features/workspace/03b-ai-research-chat.md), [04](../../features/workspace/04-data-protection-and-recovery.md), [19](../../features/reviewing/19-research-dashboard-and-chart-notes.md) and [20](../../features/reviewing/20-research-reports.md) supply constraints, not additional build scope.
+
+## 1. Decisions and boundaries
+
+| Area | Direction selected for this draft | Consequence |
+|---|---|---|
+| Desktop | Shared C++ core, React and TypeScript; WebView2 on Windows, WKWebView on Mac | Two thin native hosts, one UI and command contract. Test both engines; do not embed a second browser or require Qt. |
+| Local state | SQLCipher Community Edition; device-bound keys in the OS credential store | No plaintext research cache, renderer database or provider secrets. |
+| Shared state | ASP.NET Core 10 service and PostgreSQL 18 | One authoritative writer for each team; server checks identity, access and revisions. No direct desktop database connection. |
+| Deployment | Portable service; hosting provider and data region intentionally deferred by the user | Local development with synthetic data. No real deployment until locations for primary data, files, logs, keys and backups are explicitly approved. |
+| Distribution | Microsoft Store on Windows; signed and notarized download on macOS | Normal OS consent is acceptable. Unknown-developer, signature, trust or malware warnings fail release. |
+| Experience | Balanced workspace, restrained blue, readable notes, compact financial tables | Both appearances, keyboard-first operation, one right-hand panel, no trading controls or recommendations. |
+| Switching and verification | Confirm once, close old team windows and restore destination windows. Authenticator app plus single-use recovery codes when a second step is needed. | No mixed-team desktop; no duplicate second step with confirmed work-account MFA. |
+
+**Proposed for review:** the concrete layouts, protocols, timing budgets, identity components, sync strategy, diagnostic collector, export adapters and test fixtures below. Approval is of the whole design, not implied by the choices above.
+
+**Foundations owns** the runtime, install/update path, accounts and team lifecycle, session policy, windows, navigation and panel slots, component rules, durable drafts, versioning and synchronization services, settings registry, notices, operational controls and test harnesses. A registered feature declares its route, permissions, record schema and version, translations, optional commands, limits, panels and fixtures. Registration never grants access. A missing feature is absent from menus and search; a stale saved route falls back to the library with an explanation. Use a test-only sample record, chart and panel to exercise the contracts until the owning features are approved.
+
+**Later features own** company matching and imports, editing and comparing actual research, discussions, progress, AI, charts, calculations, reports and the recovery administration screens. Do not ship fake data or disabled promises in their place. Foundations is never a research topic. No global data provider, AI/search vendor, release bundle, cloud purchase or account registration is selected here.
+
+## 2. The workspace
+
+### 2.1 Window anatomy
+
+```text
+Native title:  Northwind Research  /  Alder Works  /  Products and services
++-------------------+------------------------------------+-------------------------+
+| Northwind     v   | Search companies and topics  Ctrl K | Online  10:42  7d  Me v |
++-------------------+------------------------------------+-------------------------+
+| Company library   | Alder Works    ALD / Exchange A v  | Inputs | Comments | Ask |
+| Favourites        | Business / Products and services    | Selected figure         |
+| Recent companies  | ---------------------------------- | Basis, period, source   |
+|                   | Topic heading          In progress | Latest author and time  |
+| Dashboard         | Guidance / structured fields       | Go to record            |
+| Research areas    | Table or notes                     |                         |
+|   Topic + status  |                                    |                         |
+|                   | Private draft       Review changes |                         |
+| Settings / Help   |                                    |                         |
++-------------------+------------------------------------+-------------------------+
+```
+
+All names and values in the screen studies are fictional. The diagram shows the shared surfaces, not the final contents of any feature. The native title includes the team in every signed-in window. In locked windows use a neutral title and suppress company names, thumbnails, results and notifications. On narrow preview panels the static studies lay out the drawer and inspector content inline for review; the actual app uses the overlays below.
+
+| Surface | Layout and behavior |
+|---|---|
+| Native frame | Respect system window controls, work area, title and menu conventions. App, File, Edit, View, Window and Help menus on Mac; window menu/command bar on Windows. Commands and enabled states come from the same registry as buttons. |
+| Top bar | Minimum 56 logical px. Team selector, expanding search, sync text, last successful sync with zone, time left, notices and account. Sync detail shows exact expiry, pending confirmations, private draft count and Retry. Never collapse status into a dot or tooltip. Before first sync show “Never synced · No offline access”. |
+| Sidebar | 232 px default, 200–320 adjustable by keyboard or pointer. Library, favourites and recent granted companies; company navigation below. Dashboard is first on ordinary company open. Research areas expand to topic names, text status and comment count. Personal favourites and recents never grant access. Settings and Help at end. |
+| Main area | Sticky company and listing context followed by breadcrumb, heading, status, body and an edit bar when needed. Company-level records remain shared across listings; listing-specific views refresh. Label manual identities Unverified. Keep notes to about 72 characters per line; let tables use the available width. |
+| One right panel | 336 px default, 304–480 adjustable. Inputs, Comments or Ask, never independent stacked panels. Select a figure to open Inputs; select a discussion to open Comments. Ask requires Editor/Owner, grant and enabled policy. Keep drafts and scroll per tab, window and context. Escape closes the topmost transient UI and returns focus to its opener. |
+| Narrow windows | At 1,120 logical px or more, dock both sides if at least 480 px remain for the body. Below that, put the right panel in a dismissible overlay; below 840 px use a navigation drawer too. At any size where space runs out, wrap the top bar and edit actions onto additional lines. At 200% text size stack forms and comparisons by field. Keep overflow inside labelled table regions, not across the screen. |
+
+Use logical coordinates, vector icons and render charts at current device scale. On a monitor change, recompute scale, remeasure the content and redraw without resetting selection. Persist normal bounds, display identifier, maximized state, split widths, route and last topic per member/team/device/window. Clamp restored bounds to the nearest available work area; if a display vanished, center on the primary display. Restore regular windows before secondary ones. A normal fresh open starts at Dashboard; restart restores the recorded topic and **Continue** uses the member's last topic for that company (02), never a colleague's position.
+
+### 2.2 Screen and interaction map
+
+| Screen or action | First view and primary path | Exceptional path |
+|---|---|---|
+| Start | Native frame with loading label; open the protected session and check update policy. If eligible, show cached workspace immediately with last sync, then refresh. | No prior sign-in: **Sign in** or **Create account**. No network and no valid lease: locked, Retry and Help only. Never flash another member's cached shell. |
+| Sign-in and verification | Open the system browser. Verified email/password, or allowed work account, followed by verification if required. Return to the originating app. Offer a code entry, recovery-code link, and Cancel. | A closed browser returns to Retry; an expired attempt starts fresh. A disabled method shows permitted methods. Do not reveal whether an address belongs to a different team. |
+| No team / invitation | **Create team** asks for a name and previews the first Owner. Invitation shows team, invited address and expiry after verification; **Join team** or Cancel. | Expired, cancelled, used or wrong-account invitation: no join. Explain which account to use or ask the inviting Owner to resend. No company grant on join. |
+| Library | Search field, favourites, recents and granted results. **Open** uses the current window; **Open in new window** opens side by side. | Empty membership: “No companies shared with you yet. Ask an Owner for access.” No matches is separate from provider failure or an offline cache miss. |
+| Search palette | Ctrl+K / Cmd+K from any workspace opens a focused combobox. Group **Team library**, **Topics**, and 01's separate **Provider matches** when available. Show company, ticker, exchange, class and source if known. Arrows move, Enter opens the explicitly highlighted result, Escape restores focus. | Trim input, case-fold, preserve ticker punctuation, rank exact before partial then stable name/exchange/ID. No auto-open. Search topics in the active company, or label company per topic for granted matches. No provider research payload. Discard stale request IDs. |
+| Change company or listing | Resolve dirty fields first: **Save to team**, **Discard** with confirmation, or **Stay**. Offline, replace shared save with **Keep private**. Rebind company, listing, tabs, results and title together. | Failed save, pending confirmation or conflict keeps the original context open. Never paste late content, including chat, into another company. |
+| Switch team | Show one confirmation naming the target, windows to close and private draft count. **Switch team** / **Stay**. Flush drafts; validate destination access and sign-in policy; save the old layout, close its windows, clear in-memory content, then restore only the target layout. | Cancel, write failure or failed destination validation leaves the previous team active if still authorized. A removed team's windows close on reconnect, even when another team is active. Select a remaining team or show no-team view. |
+| Draft recovery | After identity and access checks, display record, local edit time, last team version and **Review**, **Keep private**, **Discard**. Restore exact text, including incomplete field values. | On expiry, lock without deleting; on removal, purge as in section 6. A lost acknowledgement is investigated before offering a second submission. |
+| Conflict / reconnect | Show the original, latest (author and time) and proposed values together, by stable field or row. Explicitly choose the final value or edit it. Preview additions, removals and evidence changes. **Share**, **Keep private** or confirmed **Discard**. | No automatic publishing, even with no conflicts. A newer save invalidates the preview and starts a new comparison while preserving the proposal. A Viewer cannot share. |
+| Settings | Personal, Team and contextual Company groups. Team limits table has a keyboard-accessible edit dialog with current/default, new value, units, impact and confirmation. | Non-Owners cannot manage team policy. Display “Changed by …” on stale settings, refresh and require another confirmation. Keep unaccepted input. |
+| Account and devices | Show current account, active team, methods, two-step state, devices with last activity, sign out, leave and delete. Owners manage invitations, membership, grants and ownership transfers separately. | Show what will be lost before leaving/removal. A last Owner sees **Transfer ownership** instead of a destructive action. Deletion requires fresh verification and email confirmation. |
+| Notices and support | Bell opens the attributed, filtered list with a link to each item. Help contains shortcuts, application version, release notes, diagnostics preview and licenses. | A dead or newly restricted link reveals no record details. No support upload button: explicitly export a previewed bundle and let the member send it. |
+
+**Keyboard contract.** Use Ctrl on Windows and Cmd on Mac for K (search), S (open save review, never silently share), W (close window), comma (settings), plus/minus/0 (zoom), and standard cut/copy/paste/undo. Ctrl+Y on Windows and Cmd+Shift+Z on Mac redo. F6/Shift+F6 cycle visible regions; Tab/Shift+Tab move through controls. Shift+Enter on a selected company opens a new window. Menu equivalents and Help list show the actual platform bindings. Respect native text selection, IME composition and reserved OS shortcuts. In menus/tabs use arrows, Home/End, Enter/Space; Escape backs out one layer. Focus a dialog title or first field, trap focus only while modal, return to the opener or nearest surviving heading. Never require dragging, hovering or a context click.
+
+### 2.3 Shared components and presentation
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| Canvas / surface | `#F4F7FB` / `#FFFFFF` | `#101925` / `#172436` | Page and work surface |
+| Ink / secondary | `#18263B` / `#52637A` | `#EEF3FB` / `#ADC0D8` | Titles, body / metadata |
+| Accent / selection | `#1557B0` / `#E6F0FF` | `#8BBCFF` / `#213959` | Links, focus, one primary action / current row |
+| Positive / caution / error | `#086653` / `#8C4A09` / `#B52A37` | `#6ADAC0` / `#FFC774` / `#FF939D` | Icon and words together, never financial sentiment |
+| Control border | `#687990` | `#788DA8` | Required control edges and chart marks, not body text |
+
+System appearance by default, with System/Light/Dark overrides. Primary button text is white in light mode and dark canvas ink (`#101925`) in dark mode. Use a 2 px accent focus outline separated by a 2 px surface gap. Honor forced colours. On the three backgrounds above, the lowest text contrast is at least 5.3:1 and control edges at least 3.4:1; recheck all rendered states against [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/), including focus not obscured, 4.5:1 normal text, 3:1 large text and meaningful graphics/controls.
+
+Use system UI type in relative units: 24/32 page title, 18/26 section, 15/22 body, 14/20 tables, 13/18 metadata (size/line height at default scale). Use tabular numerals. Space on a 4 px grid: 8 within groups, 16 between related controls, 24 margins, 32 major sections. Radius 6 px controls, 10 px panels. Rows at least 36 px, controls 36 px, compact icon targets at least 32 px with accessible names. Expand for wrapping. No essential animation; at most 120 ms fades, none with reduced motion.
+
+| Component | Content and contract |
+|---|---|
+| Field and validation | Label, unit, example if ambiguous, linked hint/error. Keep raw editing text separate from the parsed value. Use a visible summary linking to invalid fields. Business warnings do not disable unrelated actions. |
+| Status and notice | Icon or shape plus words: Not started, In progress, Ready for review, Complete, Not applicable; additional flags such as Edited since complete are separate. Sync state and research status are independent. Announce changes with a polite live region; use alert for immediate failures. |
+| Data table | Caption, row and column headers, explicit period, currency, scale, basis and actual/forecast. Right-align figures. Sort buttons announce direction. Read mode uses a semantic table; edit by Enter, commit to local draft on input, exit edit with Escape. Provide paged access if rows are virtualized. |
+| Figure and chart | Visible date, units and basis. **Inspect inputs** follows the formula, exact inputs, author/time and citations recursively. Sourced, Estimate, Assumption and Calculated are distinct; missing evidence is a warning. Distinguish 0, Not recorded, Unknown, Not applicable, restricted and n/m with reason. Show gaps, not invented zeros. Every chart has an equivalent table, accessible description and direct labels, distinct markers and line styles. |
+| Loading / empty / failure | Loading label and busy region, not fabricated values. Empty includes the next valid action. Keep a dated cache visible when allowed; show stale or unavailable separately. Never reveal a restricted company through navigation, counts or diagnostics. |
+
+English keyed resources with plural variants, no string concatenation across translations. Format numbers and dates from the OS locale or independent personal overrides. Serialize quantity as a decimal string with unit, ISO currency code where applicable, scale and period; reject ambiguous pasted separators rather than guessing. Store instants in UTC and display local date, time and zone with UTC on demand. Calendar dates, fiscal quarters, years and partial dates do not shift with time zone or acquire guessed precision. Label conversions and scenario estimates; no price targets, trade signals or recommendations.
+
+## 3. Architecture and trust boundaries
+
+```text
+Window A: React/TypeScript       Window B: React/TypeScript
+        | typed messages                 | typed messages
+        +------------- native windows and C++ coordinator ----------+
+                      | sessions, policy, drafts, sync, calculations |
+                      +-- OS credential store    +-- SQLCipher       |
+                      +-- system browser / OS update adapter         |
+                      +-- authenticated HTTPS ----------------------+
+                                         |
+                        ASP.NET Core team service
+                       /          |              \
+             PostgreSQL 18   encrypted objects   secret store
+                    |             |              |
+               isolated backups   +-- workers: accounts, providers,
+                                      AI, exports and retention
+```
+
+**Desktop.** One coordinator per OS user and installation, multiple isolated views; a second launch hands off only a validated open intent. A window has immutable account/team binding and a changing company/listing context generation. The Win32/C++ host supplies menus, WebView2 Evergreen and native dialogs; the AppKit/Objective-C++ adapter supplies the same operations via WKWebView. Keep platform code out of research rules. Build the portable core as C++20 with CMake. No app-local HTTP server for UI assets.
+
+| Module | Owns | Must not own |
+|---|---|---|
+| React shell and component library | Accessible rendering, typed form state, navigation, presentation of cached results, focus, strings, chart/table switch | Tokens, file paths, keys, direct networking, business authority, durable drafts |
+| Host adapter | Native windows, origin validation, OS credential access, browser handoff, secure file picker, install/update events | Team authorization or independent calculation logic |
+| C++ coordinator | Window contexts, command dispatch, one draft writer per record per device, durable transactions, network session, sync, cancellation and offline policy | Provider credentials, raw SQL from UI, interpretation of AI content as commands |
+| Calculation boundary | Pure versioned C++ routines on background workers, input references and reasoned missing results. Use the same engine through a narrow native ABI on the service when validating derived research. | Network calls, implicit conversion, changing saved inputs or trusting UI-calculated values |
+| Team service | One modular deployable API plus background worker from the same release. Identity, membership, grants, versioning, sync, policy, notices, diagnostics and storage interfaces | Trusting a desktop-supplied role, accepting an unversioned research write, serving other teams' files |
+| External adapters | Explicit provider and AI contracts, entitlement checks, export rendering, email, key and backup interfaces | Direct UI access, storing raw requests in logs, bypassing current grants |
+
+Use a shared component library of semantic React controls, native HTML and CSS tokens, not a second UI toolkit. Keep ephemeral view state in React reducers and one per-window external store subscribed to native state changes. Derive button availability from capabilities; service enforcement is independent. Version feature schemas, calculations and migrations together. Background results carry the input version and context; discard late results. Recalculation must not mutate the stored model.
+
+### 3.1 React to C++ contract
+
+Only signed, bundled UI content loads in the privileged main frame. Use an isolated virtual host on Windows and a registered local resource scheme on Mac, restricted to a packaged asset manifest. Use an InPrivate/nonpersistent web data store, prohibit remote scripts, frames, connections, object embeds, arbitrary navigation, downloads and popups. Disable persistent storage, autofill and production developer tools. Render untrusted fields as text; open authorized external HTTPS links in the default browser after user action. Do not expose generic native objects, path access, SQL, an arbitrary fetch method or executable script strings.
+
+WebView2 web messages and WKScriptMessageHandlerWithReply carry the same versioned JSON envelopes. Validate source, top frame, schema, payload size (1 MiB per control message) and active context before dispatch. Stream files outside the renderer using single-purpose opaque handles. Page results; never pass a file or secret through the bridge.
+
+| Envelope | Mandatory fields and meaning |
+|---|---|
+| Command | `protocol`, unique `requestId`, registered `operation`, native-issued `windowId` and `generation`, validated `payload`. Native resolves account/team and verifies record ownership; supplied IDs are selectors only. |
+| Reply | Echo request, window and generation. Exactly one of typed `result` or `error` containing category, message key, safe arguments, work state, available actions and random support ID. |
+| Event | `eventId`, `windowId`, `generation`, `kind` and scoped data. Events include session changed, sync changed, record advanced, draft durable, rights changed and update ready. Deduplicate event IDs; request a fresh projection after a gap. |
+
+| Operation group | Request → result |
+|---|---|
+| `shell.open`, `shell.switch`, `window.restore` | Registered destination or target team, disposition and expected context → verified route or confirmation model, then new generation. |
+| `search.query`, `record.read`, `panel.select` | Query and page token, record/version or panel and reference → filtered rows, record or panel projection with capabilities. |
+| `draft.edit`, `draft.review`, `draft.discard` | Record, base version, editor sequence and field change, or draft ID and expected sequence → durable sequence, comparison, or confirmed removal. |
+| `record.submit`, `record.check` | Reviewed draft/sequence, expected team version and submission ID → confirmed revision, pending, conflict, no change or denial. |
+| `settings.list`, `settings.change`, `sync.refresh`, `support.preview` | Scope and optional expected setting version/value → typed projection, saved setting, sync progress or sanitized local preview. |
+
+Reject malformed or unknown operations explicitly. On navigation, cancel reads, release subscriptions, clear selection and increment generation before rendering the destination. Reject old replies even when they reference the same ticker. A submitted write belongs to its original scope until resolved; changing screens never cancels it as if the server had not accepted it.
+
+### 3.2 Service boundary
+
+Versioned HTTPS API under `/v1`. Use typed JSON with explicit required/nullable fields, opaque IDs, decimal strings, UTC instants and cursor pagination. Generate and verify the desktop transport contract against the service description. Every request resolves the active session, device, account, team membership, effective method/verification policy, current grant and feature permission before reading or writing scoped data. Authorize again at dispatch and delivery for queued work. Rate-limit per member and team, then per provider entitlement, with a retry time. No external calls by the desktop except session, version/update and explicit browser handoffs.
+
+| Resource (team operations under `/teams/{team}`) | Inputs and results |
+|---|---|
+| Account, teams, invitations, members, grants, devices | Authenticated creation, redemption, transfer, membership change and revocation commands. Return only allowed accounts/teams or safe capability changes. A grant change is an audited event, not a research revision. |
+| `GET session` | Current membership, allowed features, grant generation, policy version, server UTC and bounded offline lease. No provider/AI secret. |
+| `GET bootstrap`, `GET changes?after=…` | Authorized snapshot and high-water cursor, then ordered change pages with next cursor, more flag and current access generation. `GET …/records/{id}` returns authorized projection and version. |
+| `POST companies/{company}/records/{id}/revisions` | Expected base, record type/schema, stable field/row changes, optional reason, action and submission ID. Return saved version/time and affected IDs, no change, or conflict. |
+| `GET submissions/{id}`, `GET …/history` | Own scoped receipt or known-not-accepted status; ordered permitted versions and field changes. A receipt never reopens access to a revoked record. |
+| Settings, notices, files and export jobs | Expected revision on settings; personal read markers; checked stream handles for files. Revalidate grants and entitlements at retrieval. Never expose object store credentials. |
+
+Return a stable error category, safe message key, work state and correlation ID. `401` requires session renewal or sign-in; `403` denies a known action; inaccessible objects return the same `404` as absent ones. `409` requires comparison, `410` on an expired cursor requires bootstrap, `422` supplies field issues, `426` requires update, `429` supplies retry time. A timeout or `5xx` after a write is **not** proof of failure. Automatic retries are for reads or receipt lookup, not publishing a draft.
+
+**Worked boundary case.** A private edit to record R in window A has base 4 and local sequence 12. The user confirms submission S. The service commits revision 5, but the reply is lost. While confirmation is pending, the user makes edit 13. After restart and access checks, the receipt for S confirms revision 5 through sequence 12. Edit 13 remains a private draft against 5. If another member has since saved 6, show 5, 6 and the draft together. A second confirmation uses a new submission ID against 6. A duplicate reply for S can neither create version 7 nor clear edit 13.
+
+## 4. Identity and access
+
+**Flow.** Use ASP.NET Core Identity for accounts, password hashing, verification and recovery, with OpenIddict as the service's authorization server. The native public client opens the system browser with authorization code and PKCE (S256), one-use state, nonce and a bound loopback redirect on an ephemeral port. Use a literal loopback address, validate the callback, close the listener on completion/cancel/timeout. Only the code returns to the client. Exchange it in C++; do not log URL queries. No desktop client secret. Access tokens last 10 minutes; rotate revocable refresh tokens at use, bound to the account/device session. Store tokens only in the OS credential store, never in React or the research database. Check live session state even for unexpired tokens.
+
+1. Verify email before team use. Password reset, contact changes and account deletion require time-limited single-use email confirmation; return the same request acknowledgement regardless of account existence. Rate-limit attempts. Do not use email alone to waive a required second step.
+2. Allow Microsoft organizational accounts and Google Workspace only if enabled for that team. The service owns provider callbacks, validates the issuer, audience, signature, expiry, nonce and organization claim, and links by immutable issuer and subject after authenticated confirmation, never by matching email alone. Reject consumer accounts. Sign-in does not imply membership or a grant.
+3. Evaluate the destination team's mode (optional, Owners or everyone), member role and any personal two-step enrollment. A provider adapter may confirm MFA only from validated evidence for this authentication: for example, a trusted Microsoft `amr` containing `mfa` on a token issued to this service, bound to the same user and transaction. Do not require a claim a provider does not issue. Google `hd` proves hosted-domain context, not MFA. No evidence, ambiguous evidence or password sign-in when MFA is required → app verification. Never use “MFA enrolled”, a client flag or an email domain as proof. Record method, verification source and time, not challenge values.
+4. For app verification show the authenticator setup QR and manual key in the secure account page, verify the first code, then display one-time recovery codes once. Protect the authenticator secret in service key storage, store only hashed recovery codes, consume atomically, invalidate old codes on regeneration. Reject replay and rate-limit. Recovered sessions require re-enrollment before resuming protected work. Owners can see method and verification status, never codes.
+5. Disable a method only with a working alternative for the team and a verified remaining Owner. On the next sign-in or team entry enforce the current method. Keep inaccessible data locked, not deleted merely because a method changed. Changing team may require another sign-in; no inherited access.
+
+**Lifecycle and roles.** Team creation and first Owner membership are one transaction. Invitations are team- and verified-address-bound, single-use, expire at seven days by service time, and are invalidated by resend or cancellation. Joining creates a membership and zero grants. Multiple teams use separate member IDs and policies. An Owner can administer grants without reading the underlying company. Viewer: read and comment; Editor: also edit and share; Owner with access: also restore with reason. Enforce narrower feature permissions independently. Keep access events apart from research history.
+
+The next Owner must accept before the last can leave, be removed or delete their account; serialize concurrent transfers and removals. Leaving clears only that membership. Account deletion revokes sessions, removes contact, sign-in and external identity data and disconnects memberships. Preserve prior author IDs and display names at save, labelled **Former member**. Apply deletion records after recovery before serving restored data. Device sign-out initiated remotely invalidates the session; revalidation purges affected local data. My devices lists last activity per device with a clear distinction between this device and remote devices.
+
+## 5. Persistence and team saves
+
+### 5.1 Logical records
+
+All team-owned keys and foreign keys include team ID. Company data additionally requires company ID; no raw cross-team link. Use PostgreSQL constraints and forced row-level security for scoped tables with a non-owner, non-bypass application role and transaction-local context. Default deny if scope is absent. Keep secrets and authentication material separate from research and event payloads.
+
+| Group | Required keys, fields and invariants |
+|---|---|
+| Identity | Account, verified contacts, external identity (unique issuer + subject), device, session and verification event. One member ID per account/team while active. Former member IDs cannot be reassigned. |
+| Team policy | Team, membership and owner status, invitation token digest/expiry/state, company grants, grant generation, device revocations and access events. Unique active grant per member/company. |
+| Research | Record head (company, type, record ID, schema version, current revision, frozen flag), immutable revision (number, predecessor, author/member and name at save, service UTC, action, reason, original base, reviewed/restored revision), ordered field changes with old/new values, units, periods and evidence references. |
+| Reliability | Unique submission receipt per team/member/submission ID with request fingerprint and outcome, ordered team change log, per-team commit counter, transactional outbox and worker checkpoints. No draft bodies in receipts. |
+| Preferences and events | Personal settings and navigation per member/team, team setting definitions and versioned values, separate settings audit, notices with audience and seen markers. Comments and access events have their own identities and timestamps. |
+| Restricted data | File metadata, opaque object ID, ownership and retention references, provider entitlements and expiry, key vault references, backup manifest and deletion ledger. Do not put prohibited provider fields into durable revisions. |
+
+**Local data.** Use a SQLCipher database per deployment/account/team/device. Keep the permitted library index, opened content, draft journal, receipts awaiting confirmation, sync cursor and access generation, view state, file chunks and expiry metadata scoped by member and company. Separate disposable cache tables from private drafts; cache eviction never removes drafts. Use an opaque directory name and a distinct random key per database held as a non-roaming OS credential (Windows Credential Manager or macOS Keychain). Keep bootstrap identity metadata minimal and protected. Disable plaintext temp files and web storage; keep cached files encrypted, use protected temporary copies only on explicit open and clean them on close/restart. Exclude private caches from app-managed backup and roaming.
+
+**Continuous local protection.** Route every edit, including paste, undo, field removal and incomplete numeric input, to a single ordered writer without a timer. Identify draft by member/device/team/company/record; retain base revision, raw input, selection, local time and increasing edit sequence. A second window on the same record can focus the existing editor or view read-only, never create a competing writer. Commit the change in a durable transaction (WAL, synchronous FULL, platform full flush where supported) before acknowledging the edit as protected. Preserve later edits when an earlier save completes. Keep IME composition separate until committed.
+
+Show **Protecting changes** while pending, **Private draft · On this device** only after acknowledgement. Block navigation, shutdown initiated by the app and updater handoff until the writer drains. On write failure retain the buffer, stop accepting further edits, show the last durable point and Retry; do not claim recovery of text the OS never delivered or the disk did not commit. On an unclean restart compare the journal with receipts and offer recovery, never auto-share. Crash tests include termination inside the write path, not just after blur. If visible committed input is lost, Z16 fails.
+
+### 5.2 One write path for every feature
+
+1. **Review.** Capture an immutable copy of the draft through sequence N. Display the original and proposed changes, including removed rows, with units and evidence. Explicit **Save to team** or **Share** generates one submission ID, recorded locally before dispatch. A keystroke is not a team save.
+2. **Check.** In one service transaction recheck current session, membership, grant, action, storage entitlement, record schema and required reason. Serialize permission changes against the affected write. Look up the receipt before comparing the head. Identical retries return the same outcome; reject reuse for different content.
+3. **Compare.** Lock the head. Creation uses base 0; an existing record requires exact current revision. On mismatch return the latest permitted revision for three-way comparison. Even disjoint stale changes require explicit reconciliation. An unchanged submission produces a receipt but no revision. A frozen record rejects edits and restores in place.
+4. **Commit.** Store one new revision (first is 1), changes, field attribution, new head, receipt and sync event atomically. Service time is UTC; version order is authoritative. Last changed by on untouched fields does not change. A restore is a new attributed save of the selected content against the current head, with a required reason. An amendment to an immutable filing or report creates a linked new record, not an overwrite.
+5. **Confirm.** Show **Shared · vN** only on a matching receipt. Clear only covered draft changes; if the researcher continued typing, retain and rebase that local tail for review. On a lost reply display **Confirmation pending**, resolve the same ID, and never invent a new save. If definitively absent, allow explicit retry using the original ID and payload; if uncertain keep pending. Keep receipt identity at least as long as the associated record can be resubmitted. Never recover deleted content from a receipt.
+
+No feature may write research directly to a table or external store outside this mechanism. Frozen published reports, snapshots and imported filings use the same creation path once. Field history, status versions, comments, private conversations, personal positions, grants and settings have distinct event types; only research changes advance their corresponding research head.
+
+## 6. Synchronization, offline access and recovery
+
+**Strategy:** saved changes, not live co-editing. One coordinator per team across windows. Pull changes immediately after login, foreground, reconnect and confirmed save, and every 10 seconds while connected (including an open background app). Coalesce overlapping requests. Apply each page atomically with its cursor. Measure end-to-end visibility, not merely delivery. No changes from a remote save may overwrite a local proposal.
+
+| State | Entry and visible behavior | Exit |
+|---|---|---|
+| Syncing | Check signed minimum version first, then revalidate session, grants, role and lease. Freeze publication. Display last completed sync, not start time. | Drain to a fixed high-water mark; if access changed restart the affected scope. |
+| Online | Current grant and completed catch-up; new remote heads update clean views. Dirty views receive a comparison notice. | Failed reachability → Offline. Explicit denial → lock or purge, never pretend to be offline. |
+| Offline | Valid lease only. Show expiry and last sync. Permit authorized cached reading and private editing; no grants, team saves, restores, shared replies, external queries or fresh exports. | Reconnect → Syncing; lease expires → Locked. |
+| Locked | Hide research, including all windows and panels. Retain encrypted drafts on ordinary expiry. Show reason, sign-in/update path and Retry. | Successful revalidation restores permitted access; definitive removal purges affected content. |
+| Update required | No team session, refresh, sync or uploads below the floor. Show release notes and **Update**. Use only previously allowed offline access until expiry. | Verified compatible restart, then session and grant checks. |
+
+**Cursor correctness.** In each mutation transaction increment a locked per-team counter in commit order, append ordered changes and commit together. Do not use timestamps or uncommitted sequence allocation as the cursor. First sync takes a consistent snapshot and boundary, installs the granted company index and opened projections, then fetches later changes. Bind opaque cursors to team/member, access generation and snapshot boundary. Scan up to 200 changes per page; advance past filtered rows without leaking their identities or counts. A grant expansion fetches a fresh authorized baseline. On loss, purge first; never send an old unauthorized delta. An expired or incompatible cursor refreshes projections from a new snapshot, **not** a reset of local drafts. Reapply pending receipt lookups and compare drafts after the final page, before enabling Share. Preserve working state across interrupted pages and repeat idempotently.
+
+**Offline lease.** Issue the device/member/team a signed policy with authorized scopes, server time, absolute expiry and policy generation; verify with the installed trust key. Default 7 days, configurable 1–30; never extend on local use, failed check or mere update. Compare trusted elapsed time including sleep, persisted last observed time and wall clock. On clock rollback or unverifiable lease fail closed until online. Check on launch, wake, entry, edit and at the expiry timer. Show full days rounded up and exact time in details, hours in the final day, then Locked. Keep **last successful sync** distinct from **access last validated**. Apply a changed limit on next contact.
+
+**Revocation before replay.** On reconnect reconcile all locally known memberships and device state, not just the foreground team. On full removal close affected windows, cancel work, invalidate subsequent replies, destroy the scoped credential and remove database, sidecars, files, previews and unshared drafts. For company revocation purge that company's rows, draft history, indexes, cached references and files, including migration copies; compact into a fresh encrypted database and retire the old key. Interruptions leave a durable purge marker that prevents reopening until cleanup finishes. A downgrade to Viewer blocks sharing, without treating it as total revocation. Never purge on a timeout. A disconnected computer cannot discover removal before contact; lease expiry bounds access.
+
+**Service deployment and backups.** One logical service per deployment. Package stateless API and worker as independently runnable processes. Use a TLS entry point, at least two healthy API replicas in separate failure domains for production, a PostgreSQL primary with failover standby, encrypted private object storage, a managed or self-operated secret store and an account-mail adapter. Run jobs from a transactional outbox with deduplication; never send research to mail. No vendor dependency in domain code. A local deployment uses the same contracts, fake identity/connector fixtures and a captured mail sink; no real vendor credentials.
+
+Encrypt connections, database volumes, objects, backup sets and service secrets. Use separate service identities and key access for production and recovery. Provider/AI keys are provisioned directly into the deployment vault by a trusted operator or authorized server-to-server integration. Owner settings bind, rotate or retire opaque references and show state only; never type or retrieve raw keys in a desktop form. Audit safe reference versions, not secrets. No key material in backup exports.
+
+Take consistent database and referenced file manifests daily (keep 30 days) and weekly (keep six months) in a separately protected store. Archive database changes between backups and retain necessary object versions; distinguish deletions from corrupt or incomplete copies. Keep non-storable provider cache outside backups. Include shared research, history, settings, files, comments and shared conversations; exclude local drafts. Alert when the last restorable point is over 12 hours old; escalate before 24 hours. Test isolated restore monthly and after storage changes. An authorized Owner request specifies scope, date and reason; stage and validate a single-company or team copy, preserve a reversible pre-restore point, apply current access, deletion and license rules, audit the swap and invalidate affected cursors. Do not resurrect sessions or revoked grants. Do not treat version history or the 30-day Deleted area as backups.
+
+## 7. Settings, notices and support
+
+**Personal:** appearance, number/date locale overrides, per-team layout and last position, device-local window geometry, notification preferences and diagnostic consent. **Team:** Owner-only methods, membership, two-step policy, connector state, assistant/web switches, storage usage and limits. **Company:** routes to the owning features for peers, reference model and valuation options; Editor or Owner plus grant. Do not duplicate a company's data in team settings.
+
+### Team limits
+
+Each definition supplies stable ID, feature, unit, comparator, default, domain, editor and explanatory text. Display **Limit · Feature · Default · Current · Last changed by / when · Edit**; initial values show **Default · No changes**. Reset uses the same preview and version check as editing. Reject invalid input before saving and on the service. Record old/new, UTC, authenticated member, reason when required and revision, notify affected clients and recompute live warnings without rewriting historical snapshots. Never treat an unregistered setting as a guessed default.
+
+| Limit rows | Default and validation | Feature |
+|---|---|---|
+| Offline access | 7 days; integer 1–30 | 04 |
+| AI conversation lifetime | 1 calendar year; minimum 30 days or explicit Unlimited, no deletion without 14 days' notice | 03B, 04 |
+| Implied vs reported revenue | Absolute difference over 5%; nonnegative percentage | 10 |
+| Largest holder / top ten | Over 20% / over 50%; each 0–100% | 11 |
+| Price freshness | Older than 7 days; nonnegative whole days | 13 |
+| Receivables, inventory and bookings growth gaps | Separate rows, each over 10 percentage points; nonnegative | 14 |
+| Adjusted vs reported EPS gap widening | Over 20 percentage points; nonnegative | 14 |
+| Terminal value share | Over 75%; nonnegative percentage | 17 |
+| Valuation methods spread | Highest middle more than 2 times lowest; multiplier at least 1 | 18 |
+
+The numeric domains not specified by the product are proposals for review, not changes to the specs. Only register an editable row with an approved feature rule. Feature 11 mentions adjustable flags but its cluster example fixes three insiders in 30 days; 14 also has nonnumeric checks. **Do not invent controls** for these or an AI usage allowance without an approved definition. When their designs are reached, settle configurability with the user and extend this one registry. Keep plan quotas and the fixed 100 MB file cap distinct from Owner-adjustable limits.
+
+**Notices.** Store in-app events with audience, source ID, safe label, creation time and per-member read status. Recheck grants at listing and activation. Deduplicate by event and member. Feed the same permitted events to 19's Since your last visit; first visit is empty. No external push or research email. Only invitation, sign-in, security/account change and password-reset templates can reach the mail worker. Templates accept typed account fields, not arbitrary text, notes, company labels or attachments. Send retention warnings in-app.
+
+**Error language.** Every error includes event, work status and actionable next step. A support ID may follow, never replace the message. Use an inline error for a field, a persistent banner for lost access/connectivity, and a blocking dialog only for a required decision.
+
+| Condition | Example |
+|---|---|
+| Lost acknowledgement | “We couldn't confirm your save. Your draft is on this device. Check the save before trying again.” |
+| Storage full | “This device is out of space. Edits since 10:42 may not be protected. Keep this window open, free space and retry.” |
+| Changed access | “You can now view but not edit. Your draft is still private. Ask an Owner for edit access.” |
+| Removal | “Access ended. Local copies and unshared drafts for this team were removed. Contact an Owner if this was unexpected.” |
+| Locked | “Offline access expired. Your drafts are still on this device. Reconnect and sign in to continue.” |
+| Required update | “This version can no longer connect securely. Your drafts are safe on this device. Update and restart to reconnect.” |
+
+**Diagnostics.** Separate mandatory local technical logs from optional reporting. Use a closed event schema: rounded UTC, build, OS family/major, module, allowlisted event/category, elapsed-time bucket and random correlation ID. No raw exceptions, stack memory, screenshots, dumps, request bodies, paths, URLs, identifiers of people/teams/companies, names, tickers, file contents, provider data, AI text, passwords, keys or tokens. Apply at source including native, proxy and worker logs. Rotate locally at 1 MiB, keep five files; restrict access to the active OS user. Preview the exact sanitized bundle before explicit export.
+
+Use a first-party, schema-validated endpoint for optional diagnostics, not a third-party crash service. Off by default and off on unknown consent. An unclean-exit marker can generate a coarse crash event next launch, never a dump. Show the field list and sample before consent. Check consent at collection and dispatch; on opt-out stop collection, cancel unsent uploads and clear the optional queue. Reject unrecognized fields. Keep accepted diagnostic events separately for at most 30 days (proposed), no cross-team identifiers. Do not rely on opt-in telemetry to measure uptime.
+
+## 8. Installation, update and export components
+
+| Platform | Packaging and support | Update path |
+|---|---|---|
+| Windows 11 | Store-distributed MSIX for x64 and ARM64, Windows Desktop target, minimum `10.0.22000.0`. Declare requirements in the Store and package. Validate WebView2 Evergreen before constructing the UI; show a native repair path if unavailable. | Use Store-managed updates and StoreContext to discover and stage permitted downloads. Save window/draft state, apply at the restart boundary and verify the installed build. If system policy prevents silent installation, show the required Store action rather than claiming success. |
+| macOS | Three latest generally available major versions, recalculated for every release; at this review 27, 26 and 15. Apple silicon and compatible Intel Macs. Developer ID signed app with hardened runtime, signed per-user installer targeting `~/Applications`, OS range check, Apple notarization and stapled tickets. | Sparkle 2, signed release feed artifacts over HTTPS, automatic checks/downloads and installation on quit/relaunch. Check version, OS compatibility, update signature and app signing identity before replacement. |
+
+Provide a plain-language support explanation on the download/Store listing and installer compatibility path. Do not silently narrow hardware support to make a test pass. Recheck the OS list, package eligibility, release certificates and consent behavior on clean devices for each release. Signing identities, Store publishing and Apple program access are future release prerequisites, not acquired by this design.
+
+**Security floor.** Publish a signed OS/channel policy at a separate update endpoint containing minimum build, compatible release, expiry, reason and release notes. Use platform verification libraries and a pinned release trust root. Publish the new installer before raising the floor. Before opening a team connection check policy freshness, never lower a known floor on an older response, and fail to offline mode if the policy cannot be verified. No team traffic below a known minimum. Ingress rejects a stale client before any team operation if the minimum changes during a session; close streams and switch to Update required. The update endpoint is still reachable. An outdated app cannot renew its offline lease.
+
+**Safe restarts.** Never interrupt unresolved local writes. Stage separately, verify, flush, close and reopen. For a schema change, create a protected migration copy, migrate transactionally, verify record and draft identities, content, sequences and pending receipts, then switch the active pointer. On failure keep the original encrypted store and offer Retry/Repair; do not replace it with an empty database, downgrade an incompatible schema or bypass the security floor. Purge obsolete copies after successful validation. Show What changed once per installed build. A failed download or policy-blocked install remains visible and retryable.
+
+**Shared output contracts, not a report implementation.** Apache ECharts supplies plots from a typed, permission-filtered series model; the accessible table uses exactly the same rows. The service prepares an authorized immutable export projection (snapshot/version, labelled series and values, evidence, omissions, limitations, attribution and report state). Render PDF with Playwright for .NET and isolated headless Chromium using local print templates; generate chart images from the same series. Generate Word via Open XML SDK with real headings, tables, image descriptions and footers. Never run uploaded markup or fetch external resources in the renderer. Recheck permission and redistribution rights when queuing and releasing an output; delete temporary files on success, cancellation or failure. Feature 20 owns required page statements, draft watermark, publication and Viewer access to published reports; 04's separate company export remains unavailable to Viewers.
+
+## 9. Verification and release gates
+
+**Proposed reference setup.** Windows 11 x64 laptop (four cores, 16 GB RAM, SSD, integrated graphics) and MacBook Air M1 with 16 GB and SSD. Also run compatibility suites on Windows ARM64, supported Intel Macs and each supported macOS major. Use release builds, default security and encryption, 100% and 200% scale, a single and a mixed-scale dual monitor. Run offline, with a controlled 100 ms round trip, and under disconnection/recovery. Exercise two users on separate operating systems plus a Viewer, a second team, a restricted company and duplicate tickers. Native packaged-host runs are required; simulated browsers alone do not establish accessibility, performance or installation.
+
+Use C++ unit and storage fault tests, React component and keyboard tests, shared message fixtures against both hosts, service integration tests against PostgreSQL, and native automation plus human screen-reader checks. Exercise migrations from every supported schema. Inject power loss, simultaneous saves, grant revocation during a fetch, disk-full and update failures. Use synthetic data and stub external adapters. Store only sanitized timing and scenario evidence. Feature-specific data cannot be claimed as verified by a placeholder.
+
+### Performance protocol (Z24)
+
+Prepopulate 5,000 granted companies, restricted decoys, topic metadata and a cached selected company; no external provider dependency. Use a five-year, three-scenario fixture with eight initial quarters and 20 revenue lines for cross-platform timing. Run 30 measured trials per platform and scenario, reset to the same saved state, include cold process launches with warm data and report median, p95 and maximum. Investigate **any** miss; do not average platforms or replace a target with a percentile. Record the hardware, build, input scale and conditions. Final forecast and sensitivity sign-off requires the approved 15 and 17 implementations and their representative fixtures.
+
+| Measure | Start → end | Required |
+|---|---|---|
+| Startup | OS launch → interactive, named shell with working search, not splash | ≤3 s |
+| Search | Committed keystroke including debounce → correct, selectable granted results | ≤1 s |
+| Company | Open command → interactive cached context and first view | ≤2 s |
+| Forecast | Accepted driver change → linked statements, scenarios and checks visibly updated | ≤0.5 s |
+| Sensitivity | Input change → all 25 cells and ranked bars/table ready, saved model unchanged | ≤2 s |
+| Shared change | Service commit → second online client's correct visible revision or conflict notice | ≤30 s; test just after a poll and during pagination |
+| Availability | Continuous synthetic authenticated read and reversible write probes per minute from two independent locations. Count unavailable time including unannounced outages; exclude only preannounced maintenance from numerator and denominator. Treat missing evidence as unknown, not success. | ≥99.5% each calendar month; 216 minutes maximum outage in a 30-day month without exclusions |
+
+### Acceptance evidence by criterion
+
+Every row is a planned verification, not a claim that software exists. Capture platform/build, fixture, expected and observed outcome and sanitized evidence for each. When a dependency is absent, record “not yet verified”, not a pass.
+
+| ID | Exercise | Pass condition |
+|---|---|---|
+| Z1 | Fresh installs across the support matrix; repeat on Windows 10 and the fourth-newest Mac release. | Supported builds launch; unsupported installs are refused with a useful explanation. |
+| Z2 | Verify Store package identity and notarized Mac app/installer offline and online on clean standard-user devices. | Valid signatures and tickets, no trust or unknown-developer warnings, no elevation where per-user supported. Ordinary OS consent is allowed. |
+| Z3 | Resize, zoom, go offline, reconnect and inspect all workspace routes. | Team, search, account, status, true last sync and remaining access stay visible and readable. |
+| Z4 | Use both platform shortcuts with 5,000 entries, overlapping tickers and inaccessible peers. | Only granted team matches and permitted topics; no restricted hints or stale responses. |
+| Z5 | Open two companies on different monitors, change topic and resize, restart, then disconnect one display. | Correct team, bounds and topics return; missing display does not strand a window. |
+| Z6 | Create team, accept immediately, cancel/resend, try old invitation and try at seven days. | Creator is first Owner; only a valid invitation joins once and creates no grant. |
+| Z7 | Switch A to B with two windows and a draft; cancel, then confirm, then remove A remotely. | One prompt, no mixed content, correct restored titles, no draft sharing; only A is purged. |
+| Z8 | Test password and each allowed/disabled work method under optional, Owner-only and everyone policies; change policy. | Only permitted methods enter the team and the appropriate second step applies. |
+| Z9 | Attempt last-Owner deletion, transfer, then delete; inspect authentication, contacts and prior versions. | Last Owner protected; sign-in removed and former-member attribution preserved. |
+| Z10 | Request unauthorized company data directly and via links, objects, changes and export; revoke during sync. | No object, name, count or queued payload disclosed; writes refused and local scope purged. |
+| Z11 | Run the save contract for every registered type, including no-op, lost acknowledgement, concurrent edits, restore and frozen create. | Exactly one attributed version per accepted change, correct field history, no duplicates or immutable edits. |
+| Z12 | Trace synthetic connector invocations and inspect local storage, messages, logs and bundles using test markers. | All provider/AI calls originate on the service; no credential reaches the desktop. |
+| Z13 | Compare the registry and rendered limits; edit, reset and race a change; repeat as non-Owner. | Complete default/current/unit/feature/change metadata, audited atomic changes, no unauthorized edits. |
+| Z14 | Capture all outbound mail for account events, mentions, research, retention and flag changes. | Only permitted account templates, no research; other notices remain in-app. |
+| Z15 | Exercise each error category including disk full, conflicting save, expiry and lost response. | Every message describes event, actual work state and a usable next action. |
+| Z16 | Force quit mid-typing, paste, undo and during save; restart offline and online, then expire and revoke access. | Recover committed unsaved input under correct identity, no automatic share; expiry retains, revocation removes. |
+| Z17 | Seed all excluded data classes into synthetic workflows, failures and filenames; inspect rotated logs, preview, bundle and reports. | No excluded values, raw dumps or unapproved fields anywhere. |
+| Z18 | Fresh profile, opt in, queue offline, opt out and reconnect. | No default collection/transmission of optional diagnostics; queued data cleared and no later upload. |
+| Z19 | Stage a signed update with private drafts and pending receipts; interrupt download, migration and restart. | Normal path applies on restart with notes; faults preserve intact data and a recoverable path. |
+| Z20 | Raise the signed floor above the installed build, monitor traffic, work offline, expire lease and update. | No team connection below the known floor; update available, offline limit respected, drafts intact. |
+| Z21 | Complete all flows by keyboard with Narrator and VoiceOver, high contrast, reduced motion and enlarged text. | Logical focus and labels, usable 200% layout, no pointer-only actions or AA contrast failures. |
+| Z22 | Inspect every chart and status without colour, including missing values and the high-contrast theme. | Table and plot agree; shape/text identifies all states and series. |
+| Z23 | Switch OS locale, independent overrides and time zones around midnight and daylight-saving transitions. | Correct separators, local instants, unchanged fiscal dates, visible currency and units. |
+| Z24 | Execute the seven measurements above, including an observed full service month. | Each bound met separately. A local benchmark cannot certify monthly availability. |
+| Z25 | Supply verified organizational MFA, unconfirmed evidence, password, recovery and reused recovery code. | No double challenge after trusted proof; otherwise required app step, successful single-use recovery only once. |
+
+**Additional release evidence:** monthly isolated restore and rollback; seven-day and 1/30-day boundaries across sleep, restart and clock changes; same account on two devices; grant downgrade while a draft is open; quota and retention expiry during sync; menu equivalence, crash recovery and real sign-in provider integration under authorized test tenants before release. No purchases or external sign-ups are part of this design.
+
+## 10. Technology and license references
+
+Official sources reviewed 31 December 2026. Major lines below are proposed compatibility baselines, not permission to install anything. At implementation lock exact supported, patched releases; verify distribution terms, third-party notices and both platform matrices again before every release. Keep required notices accessible in Help and distribution documentation.
+
+| Choice | Evidence and obligation |
+|---|---|
+| Windows host | Microsoft [Evergreen deployment](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution), [local content](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/working-with-local-content), [private profiles](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions), [message security](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security) and [Credential Manager](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew). Use the installed runtime; review Microsoft SDK/loader redistribution terms for the chosen SDK. |
+| Mac host | Apple [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview), [local schemes](https://developer.apple.com/documentation/webkit/wkurlschemehandler), [message replies](https://developer.apple.com/documentation/webkit/wkscriptmessagehandlerwithreply), [nonpersistent store](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/nonpersistent()) and [Keychain](https://developer.apple.com/documentation/security/keychain-services). System frameworks, subject to Apple SDK terms. |
+| UI and charts | [React 19](https://github.com/react/react/releases/tag/v19.3.1) ([MIT](https://github.com/react/react/blob/main/LICENSE)), [TypeScript 7](https://github.com/microsoft/TypeScript/releases/tag/v7.1.2) ([Apache 2.0](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt)), [Apache ECharts 6](https://github.com/apache/echarts/releases/tag/6.1.0) ([Apache 2.0 and notices](https://github.com/apache/echarts/blob/master/LICENSE)). Bundle locally; retain applicable notices. |
+| Local database | [SQLCipher 4](https://github.com/sqlcipher/sqlcipher/releases/tag/v4.22.0), [Community license requirements](https://www.zetetic.net/sqlcipher/community/), [C/C++ API](https://www.zetetic.net/sqlcipher/sqlcipher-api/) and [SQLite durability](https://www.sqlite.org/pragma.html#pragma_synchronous). Build Community from source; include full BSD-style notice and dependency licenses. Do not mistake plain SQLite for encrypted storage. |
+| Service | [.NET 10 LTS policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), [ASP.NET Core MIT](https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt), [PostgreSQL supported releases](https://www.postgresql.org/support/versioning/), [PostgreSQL license](https://www.postgresql.org/about/licence/), [row security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html), [recovery](https://www.postgresql.org/docs/18/continuous-archiving.html) and [Npgsql license](https://github.com/npgsql/npgsql/blob/main/LICENSE). Keep the service current on supported patches. |
+| Authentication | [OpenIddict 7](https://github.com/openiddict/openiddict-core/releases/tag/7.10.1) ([Apache 2.0](https://github.com/openiddict/openiddict-core/blob/dev/LICENSE.md)), [PKCE](https://documentation.openiddict.com/configuration/proof-key-for-code-exchange.html), [native OAuth](https://www.rfc-editor.org/rfc/rfc8252.html), [authentication method references](https://www.rfc-editor.org/rfc/rfc8176.html), [Microsoft identity tokens](https://learn.microsoft.com/en-us/entra/identity-platform/id-token-claims-reference), [Microsoft access-token claims](https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference), [Google OIDC](https://developers.google.com/identity/openid-connect/openid-connect) and [ASP.NET authenticator support](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-enable-qrcodes?view=aspnetcore-10.0). |
+| Release | [Windows 11 releases](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information), [MSIX minimum](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-f-targetdevicefamily), [Store updates](https://learn.microsoft.com/en-us/windows/msix/store-developer-package-update), [silent staging](https://learn.microsoft.com/en-us/uwp/api/windows.services.store.storecontext.trysilentdownloadstorepackageupdatesasync), [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation); Apple [macOS list](https://support.apple.com/en-us/109033), [installer checks](https://developer.apple.com/library/archive/documentation/DeveloperTools/Reference/DistributionDefinitionRef/Chapters/Distribution_XML_Ref.html), [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) and [first-open consent](https://support.apple.com/en-us/102445); [Sparkle 2](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.2) ([MIT plus third-party terms](https://github.com/sparkle-project/Sparkle/blob/2.x/LICENSE), [configuration](https://sparkle-project.org/documentation/customization/)). |
+| Export | [Playwright .NET 1](https://github.com/microsoft/playwright-dotnet/releases/tag/v1.66.1) ([binding license](https://github.com/microsoft/playwright-dotnet/blob/v1.66.1/LICENSE), [driver license](https://github.com/microsoft/playwright/blob/main/LICENSE), [PDF API](https://playwright.dev/dotnet/docs/api/class-page#page-pdf)), [Chromium license](https://github.com/chromium/chromium/blob/main/LICENSE) plus bundled component notices, [Open XML SDK 3](https://github.com/dotnet/Open-XML-SDK/releases/tag/v3.5.1) ([MIT](https://github.com/dotnet/Open-XML-SDK/blob/main/LICENSE)). Review font embedding rights separately. |
+
+## 11. Review boundary
+
+The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and measured availability. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
+
+Before approval, review the screen studies, proposed interaction and settings rules, service and update policies, and reference performance fixture. Any new product requirement goes back to the specification owner. Only explicit user approval of this design can open the 00 build gate.

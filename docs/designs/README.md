@@ -1,0 +1,11 @@
+# Feature designs
+
+[Specification roadmap](../README.md) · [Product decisions](../decisions.md)
+
+| ID | Design | Specification | Status | Spec commit |
+|---|---|---|---|---|
+| 00 | [App foundations](foundations/00-app-foundations.md) · [Screen studies](foundations/00-app-foundations.html) | [App foundations](../features/foundations/00-app-foundations.md) | In review | [535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/commit/535b6c4f8c918bed27b1f207e72ffe4b998be149) |
+
+**Build gate:** The specification must be Approved in the roadmap and the matching design Approved here by the user. Draft means incomplete; In review means ready for discussion, not permission to build. An approved foundation does not approve any feature that uses it.
+
+Before building, compare the specification at the recorded commit with its current contents. If it changed, stop, return the design to In review, reconcile the differences and obtain fresh user approval against the new spec commit. Record the spec revision, not the design commit, in this table.

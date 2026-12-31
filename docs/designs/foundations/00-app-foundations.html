@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>App foundations | Screen studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8edf4;color:#18263b;font:15px/1.47 system-ui,sans-serif}
+main,header{width:min(1420px,95%);margin:auto}
+header,nav,.row,.toolbar,.tabs,.actions,.caption,.strip{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header{padding:30px 0 18px;justify-content:space-between}
+header p,figure,p,h1,h2,h3,h4{margin:0}
+h1{font-size:26px;letter-spacing:-.8px}
+h2{font-size:24px;line-height:1.32;letter-spacing:-.6px}
+h3{font-size:18px;letter-spacing:-.3px}
+h4{font-size:15px}
+a{color:#1557b0;text-underline-offset:4px}
+a:focus-visible{outline:2px solid #1557b0;outline-offset:4px}
+.kicker{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.35px}
+.caption{margin:20px 0 12px;align-items:baseline}
+.caption b{font-size:17px}
+.caption span,header p,footer{color:#52637a;font-size:14px}
+.frame{
+ --paper:#fff;--canvas:#f4f7fb;--ink:#18263b;--muted:#52637a;--line:#dce4ef;
+ --edge:#687990;--blue:#1557b0;--tint:#e6f0ff;--good:#086653;--warn:#8c4a09;
+ --onblue:#fff;--warm:#fff6e9;
+ background:var(--paper);color:var(--ink);border:1px solid #c7d1de;border-radius:12px;
+ box-shadow:0 4px 12px #18263b08,0 16px 38px #18263b09;overflow:hidden;
+ container-type:inline-size;font-variant-numeric:tabular-nums
+}
+.dark{
+ --paper:#172436;--canvas:#101925;--ink:#eef3fb;--muted:#adc0d8;--line:#334863;
+ --edge:#788da8;--blue:#8bbcff;--tint:#213959;--good:#6adac0;--warn:#ffc774;
+ --onblue:#101925;--warm:#302b24
+}
+.strip{background:var(--canvas);color:var(--muted);padding:8px 18px;font-size:13px;justify-content:center;position:relative}
+.grow{flex:1}
+.dots{letter-spacing:4px;position:absolute;left:18px}
+.toolbar{padding:10px 20px;border-block:1px solid var(--line);min-height:56px}
+.team{display:flex;align-items:center;gap:10px;font-weight:650;min-width:196px}
+.mark,.avatar{background:var(--blue);color:var(--onblue);display:grid;place-items:center;width:32px;height:32px;border-radius:7px;font-size:14px;font-weight:700}
+.avatar{background:var(--tint);color:var(--blue);border-radius:50%}
+.query{display:flex;align-items:center;gap:10px;flex:1;color:var(--muted);min-width:190px;max-width:560px;border:1px solid var(--edge);border-radius:6px;padding:6px 10px;font-size:14px}
+.query svg{width:18px;height:18px;flex-shrink:0}
+kbd{margin-left:auto;font:inherit;font-size:13px;white-space:nowrap;background:var(--canvas);padding:2px 6px;border-radius:4px}
+.sync{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto;font-size:13px;color:var(--muted)}
+.good{color:var(--good)}
+.warn{color:var(--warn)}
+.link,.index{color:var(--blue);font-weight:600}
+.small,small{color:var(--muted);font-size:13px}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr) 336px}
+.side{background:var(--canvas);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:3px}
+.side .kicker{color:var(--muted);padding:22px 10px 5px}
+.item{display:flex;align-items:center;gap:9px;min-height:36px;padding:7px 10px;border-radius:6px;font-size:14px}
+.item .right{margin-left:auto;color:var(--muted);font-size:13px}
+.item.nested{margin-left:14px}
+.item.selected{background:var(--tint);font-weight:650;color:var(--blue)}
+.bottom{margin-top:auto;padding-top:28px}
+.body{padding:24px;min-width:0}
+.space{justify-content:space-between}
+.spaced{margin-top:24px}
+.pad{margin-top:12px}
+.thin{margin-top:5px}
+.crumb{color:var(--muted);font-size:14px}
+.crumb b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:var(--tint);color:var(--blue);border-radius:6px;font-weight:600;font-size:13px}
+.tablebox{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);height:38px}
+th{background:var(--canvas);font-size:13px;color:var(--muted);font-weight:550}
+td:first-child{font-weight:550}
+.numbers td:not(:first-child),.numbers th:not(:first-child){text-align:right}
+.picked{background:var(--tint);color:var(--blue);outline:2px solid var(--blue);outline-offset:-3px;font-weight:700}
+.note{padding:14px 16px;border:1px solid var(--edge);border-radius:6px;line-height:1.6;min-height:96px}
+.actions{gap:10px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--line);margin-top:24px}
+.button{border:1px solid var(--edge);border-radius:6px;display:inline-block;padding:7px 13px;line-height:20px;font-size:14px;font-weight:600}
+.primary{color:var(--onblue);background:var(--blue);border-color:var(--blue)}
+.panel{border-left:1px solid var(--line);padding:0 20px 20px;min-width:0}
+.tabs{gap:16px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);font-size:14px}
+.tabs span{padding:18px 0 14px}
+.tabs .on{border-bottom:3px solid var(--blue);color:var(--blue)}
+.metric{font-size:28px;font-weight:650;letter-spacing:-.8px;margin:6px 0}
+.group{background:var(--canvas);border-radius:8px;padding:16px;overflow-wrap:anywhere}
+.panel hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.panel .row{gap:6px}
+.stage{background:var(--canvas);padding:32px;display:grid;place-items:center}
+.sheet{width:min(100%,860px);padding:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0001}
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.compare .group{border:1px solid var(--line)}
+.compare .chosen{border:2px solid var(--blue);background:var(--tint)}
+.pair{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+.alert{color:var(--warn);background:var(--warm);padding:12px 16px;border-radius:6px}
+.stack{display:grid;gap:12px}
+.left{margin-right:auto}
+.side .line{border-top:1px solid var(--line);margin:16px 0 0}
+.scale{max-width:970px;margin:auto}
+footer{padding:28px 0 42px}
+@container (max-width:1119px){
+ .shell{grid-template-columns:208px minmax(0,1fr)}
+ .panel{grid-column:2;border:0;border-top:1px solid var(--line);padding:0 24px 24px}
+ .side{grid-row:1/3}.team{min-width:auto}
+}
+@container (max-width:839px){
+ .shell{display:block}.side{flex-direction:row;flex-wrap:wrap;border:0;border-bottom:1px solid var(--line);padding:6px}
+ .side .fold,.side .bottom,.side .kicker,.side .right{display:none}
+ .item.nested{margin-left:0}.sync{margin:0}.dots{display:none}
+ .stage,.body,.sheet{padding:16px}.compare{grid-template-columns:1fr}
+ .toolbar,.row{gap:10px}.query{max-width:none}.toolbar{padding:12px 16px}
+}
+@container (max-width:500px){
+ .query{order:3;flex-basis:100%}.sync{order:4}.avatar{margin-left:auto}
+ .actions .left{flex-basis:100%}.panel{padding:0 16px 16px}
+}
+@media(max-width:920px){.pair{grid-template-columns:1fr}}
+@media print{body{background:white}.frame{box-shadow:none}.pair{display:block}figure{break-inside:avoid}nav{display:none}}
+</style>
+<header>
+  <div><p class="kicker">00 / Design review</p><h1>App foundations</h1></div>
+  <nav aria-label="Screen studies"><a href="#work">Workspace</a><a href="#review">Draft review</a><a href="#access">Access</a><a href="#limits">Team limits</a></nav>
+</header>
+<main>
+<p>Static screen studies with fictional data. The links above jump between examples; the controls inside them are illustrations.</p>
+<figure id="work">
+  <figcaption class="caption"><b>01 / Follow a figure</b><span>Light appearance · An editor inspects a value without leaving a private note.</span></figcaption>
+  <div class="frame">
+    <div class="strip"><span class="dots" aria-hidden="true">●●●</span>Northwind Research &nbsp; / &nbsp; Alder Works &nbsp; / &nbsp; Revenue history</div>
+    <div class="toolbar">
+      <div class="team"><span class="mark">N</span>Northwind Research ▾</div>
+      <div class="query"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>Search companies and topics <kbd>⌘ K</kbd></div>
+      <div class="sync"><b class="good">✓ Online</b> Synced 10:42 MST · 7 days left</div>
+      <span class="link">Notices</span><span class="avatar">AR</span>
+    </div>
+    <div class="shell">
+      <aside class="side">
+        <div class="item"><b>Company library</b></div>
+        <div class="kicker">Favourites</div>
+        <div class="item">☆ Alder Works <span class="right">ALD</span></div>
+        <div class="kicker">Recent companies</div>
+        <div class="item fold">Cedar Rail <span class="right">CDR</span></div>
+        <div class="item fold">Lumen Paper <span class="right">LUM</span></div>
+        <div class="line fold"></div>
+        <div class="kicker">Alder Works</div>
+        <div class="item">Dashboard</div>
+        <div class="item fold">› Understanding the business</div>
+        <div class="item fold">› Measuring the business</div>
+        <div class="item fold"><b>⌄ Financial analysis and valuation</b></div>
+        <div class="item nested selected">◐ Revenue history</div>
+        <div class="item nested fold">○ Income statement history</div>
+        <div class="bottom"><div class="item">Settings</div><div class="item">Help &amp; shortcuts</div></div>
+      </aside>
+      <section class="body">
+        <div class="row space"><h2>Alder Works</h2><span class="button">ALD · Exchange A &nbsp; ▾</span></div>
+        <p class="crumb thin">Research &nbsp; / &nbsp; Financial analysis and valuation</p>
+        <div class="row space spaced"><h3>Revenue history</h3><span class="tag">◐ In progress</span></div>
+        <p class="small thin">Actuals · Fiscal year ending 31 December · USD millions</p>
+        <div class="tablebox pad">
+          <table class="numbers" aria-label="Illustrative revenue history, USD millions">
+            <thead><tr><th>Measure</th><th>FY 2023</th><th>FY 2024</th><th>FY 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td>400.0</td><td>450.0</td><td>504.0</td></tr>
+              <tr><td>Annual growth</td><td class="small">Not recorded</td><td>12.5%</td><td class="picked">12.0%</td></tr>
+              <tr><td>Gross profit</td><td>160.0</td><td>180.0</td><td>201.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row space spaced"><h4>Research note</h4><span class="small">Team version 4</span></div>
+        <div class="note pad">Revenue grew for a second year. Check the product breakdown before attributing the increase to volume.</div>
+        <div class="actions"><span class="small left"><b class="warn">Private draft</b> · On this device</span><span class="button primary">Review changes</span></div>
+      </section>
+      <aside class="panel">
+        <div class="tabs"><span class="on">Inputs</span><span>Comments</span><span>Ask</span><span class="grow"></span> ×</div>
+        <p class="kicker spaced">Annual growth · FY 2025</p>
+        <div class="metric">12.0%</div>
+        <span class="tag">Calculated</span>
+        <div class="group spaced"><h4>Revenue growth</h4><p class="pad">504.0 ÷ 450.0 − 1 = 12.0%</p><p class="small thin">Both amounts in USD millions</p></div>
+        <div class="row space spaced"><b>FY 2025 revenue</b><span class="link">504.0 ›</span></div>
+        <p class="small thin">Sourced · Annual report, p. 47</p>
+        <p class="small">Bea · 18 Dec 2026, 09:14 MST</p>
+        <hr>
+        <div class="row space"><b>FY 2024 revenue</b><span class="link">450.0 ›</span></div>
+        <p class="small thin">Sourced · Annual report, p. 47</p>
+        <p class="small">Ari · 12 Dec 2026, 11:00 MST</p>
+        <div class="link spaced">Go to source record →</div>
+      </aside>
+    </div>
+  </div>
+</figure>
+<figure id="review">
+  <figcaption class="caption"><b>02 / Review before sharing</b><span>Dark appearance · The connection is back. Nothing has been published.</span></figcaption>
+  <div class="frame dark">
+    <div class="strip">Northwind Research &nbsp; / &nbsp; Alder Works &nbsp; / &nbsp; Review draft</div>
+    <div class="toolbar"><div class="team"><span class="mark">N</span>Northwind Research ▾</div><div class="query">Search companies and topics <kbd>Ctrl K</kbd></div><div class="sync"><b class="good">✓ Online</b> Synced 11:08 MST · 7 days left</div><span class="link">Notices</span><span class="avatar">AR</span></div>
+    <div class="stage">
+      <section class="sheet">
+        <p class="kicker warn">Private draft · Alder Works</p>
+        <h2 class="thin">One field changed while you were offline</h2>
+        <p class="pad">Bea changed the primary market at 10:58 MST. Choose what to share. The other fields in version 5 will stay as they are.</p>
+        <div class="compare spaced">
+          <div class="group"><p class="small">Original · v4</p><h3 class="pad">Industrial</h3><p class="small thin">When you started</p></div>
+          <div class="group"><p class="small">Latest · v5 · Bea</p><h3 class="pad">Medical</h3><p class="small thin">○ Use team value</p></div>
+          <div class="group chosen"><p class="small">Your draft · 10:54 MST</p><h3 class="pad">Medical devices</h3><p class="link thin">● Use my value</p></div>
+        </div>
+        <p class="pad"><b>Preview:</b> Primary market will change from Medical to Medical devices.</p>
+        <p class="small thin">Sharing creates a new version only if the team record is still at v5.</p>
+        <div class="actions"><span class="link left">Discard draft…</span><span class="button">Keep private</span><span class="button primary">Share</span></div>
+      </section>
+    </div>
+  </div>
+</figure>
+<div class="pair" id="access">
+  <figure>
+    <figcaption class="caption"><b>03 / Switch teams</b><span>One decision for all windows.</span></figcaption>
+    <div class="frame"><div class="body">
+      <p class="kicker index">Northwind Research → Horizon Team</p>
+      <h2 class="pad">Switch to Horizon Team?</h2>
+      <p class="pad">Both Northwind windows will close. Horizon will reopen where you left off.</p>
+      <div class="group spaced"><b>1 private draft stays in Northwind</b><p class="small thin">It stays on this device. Nobody else will see it.</p></div>
+      <div class="actions"><span class="button">Stay</span><span class="button primary">Switch team</span></div>
+    </div></div>
+  </figure>
+  <figure>
+    <figcaption class="caption"><b>04 / Offline limit reached</b><span>No company information exposed.</span></figcaption>
+    <div class="frame"><div class="body">
+      <p class="kicker warn">Offline · Access locked</p>
+      <h2 class="pad">Reconnect to continue</h2>
+      <p class="pad">Your team’s offline access period has ended. Connect to the internet and sign in again.</p>
+      <div class="group spaced"><b>Your drafts are still on this device</b><p class="small thin">Nothing was shared. You can review drafts after sign-in.</p></div>
+      <div class="actions"><span class="link left">Connection help</span><span class="button primary">Reconnect</span></div>
+    </div></div>
+  </figure>
+</div>
+<figure id="limits">
+  <figcaption class="caption"><b>05 / Team limits</b><span>Owner view · Selected rows from the shared settings registry.</span></figcaption>
+  <div class="frame">
+    <div class="strip">Northwind Research &nbsp; / &nbsp; Settings</div>
+    <div class="toolbar"><div class="team"><span class="mark">N</span>Northwind Research ▾</div><div class="query">Search companies and topics <kbd>Ctrl K</kbd></div><div class="sync"><b class="good">✓ Online</b> Synced 10:42 MST · 7 days left</div><span class="link">Notices</span><span class="avatar">AR</span></div>
+    <div class="body scale">
+      <p class="crumb">Settings &nbsp; / &nbsp; Team &nbsp; / &nbsp; <b>Team limits</b></p>
+      <h2 class="pad">Team limits</h2>
+      <p class="thin">Changes apply to Northwind Research. Each change records who made it and when.</p>
+      <div class="tablebox spaced">
+        <table aria-label="Team limits, selected rows">
+          <thead><tr><th>Limit</th><th>Feature</th><th>Default</th><th>Current</th><th>Last change</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Offline access</td><td>04</td><td>7 days</td><td>7 days</td><td>Default · No changes</td><td class="link">Edit</td></tr>
+            <tr><td>AI conversation lifetime</td><td>03B / 04</td><td>1 year</td><td>1 year</td><td>Default · No changes</td><td class="link">Edit</td></tr>
+            <tr><td>Revenue difference</td><td>10</td><td>5%</td><td><b>3%</b></td><td>Ari · 16 Dec 2026, 10:04 MST</td><td class="link">Edit</td></tr>
+            <tr><td>Price freshness</td><td>13</td><td>7 days</td><td>7 days</td><td>Default · No changes</td><td class="link">Edit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="group spaced"><div class="row space"><h3>Change offline access</h3><span class="small">04 · Data protection and recovery</span></div>
+        <div class="row pad"><b>New limit</b><span class="button">3 &nbsp; days &nbsp; ▾</span><span class="small">1–30 days · Current: 7 days</span></div>
+        <p class="pad">When each device next connects, it will receive a three-day limit. Expiry locks research without deleting drafts.</p>
+        <div class="actions"><span class="button">Cancel</span><span class="button primary">Save team limit</span></div>
+      </div>
+    </div>
+  </div>
+</figure>
+<footer>Design 00 · In review · Examples illustrate shared app behavior, not feature approval or live market data.</footer>
+</main>
+</html>
