@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**1 of 23 specifications approved.** Next: **01A, Team collaboration**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**2 of 23 specifications approved.** Next: **02, Guided research and progress**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -21,7 +21,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | ID | Feature | What the researcher can do | Steps |
 |---|---|---|---|
 | 01 | [Company workspace](features/workspace/01-company-workspace.md) | Find, open and add companies; maintain company identity, listings, currency, markets and peers. **Approved.** | 1, 4 |
-| 01A | Team collaboration | Share research, review saved revisions and resolve conflicting edits. | New |
+| 01A | [Team collaboration](features/workspace/01a-team-collaboration.md) | Review attributed changes, resolve conflicts, discuss records and share offline drafts. **Approved.** | New |
 | 02 | Guided research and progress | Navigate topics, find help, record notes, mark work complete or not applicable, and resume where work stopped. | 2, 8-10 |
 | 03 | Sources and evidence | Attach dated references to answers and figures; distinguish reported facts, estimates, assumptions and calculated results. | 11, 41, 71 |
 | 03A | Financial data providers | Compare providers, define permitted lookup and data use, and handle matching, freshness, attribution and outages. | New |

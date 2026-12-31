@@ -86,7 +86,7 @@ Run these scenarios on both Windows and macOS when the app is built.
 
 ## Open questions for related features
 
-- **01A · Team collaboration:** Who can confirm a manual match, reconcile duplicates, edit profiles and restore earlier revisions?
+- **[01A · Team collaboration](01a-team-collaboration.md):** Editors and Owners with company access can confirm matches and edit profiles. Only authorized Owners can restore revisions. Who can reconcile duplicate profiles remains open.
 - **03A · Financial data providers:** Which providers cover the target exchanges, and what data may the team retrieve, retain and share?
 - **03B · AI research chat:** Which evidence can be processed, where, and who can see previous conversations?
 - **04 · Data protection:** How will the team back up and recover shared records and revisions?

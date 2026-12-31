@@ -7,7 +7,9 @@
 | Topic | Decision |
 |---|---|
 | Platforms and stack | Build a Windows and macOS desktop app using C++ and React. Finish the plan before implementation. |
-| Team research | Maintain one searchable library. Save revisions and warn about conflicting edits rather than overwriting others' work. |
+| [Team access](features/workspace/01a-team-collaboration.md) | Maintain one searchable library with explicit company grants. Assign Editor or Viewer separately per company. Owners manage membership and grants. Viewers can comment and reply but cannot edit research. Editors and Owners can resolve and reopen discussions. |
+| Version history | Record each save's author, time and field changes. Keep earlier versions and warn about conflicting edits. Only an Owner with company access can restore a version, as a new save with a required reason. |
+| Offline work | Keep local drafts private. Recheck access, compare against the latest version and require explicit review before sharing on reconnect. |
 | Company identity | Share a company profile across listings. Keep ticker, exchange and trading currency specific to each listing. Allow manual profiles marked unverified until confirmed. |
 | Financial data | Integrate directly with financial data providers. Search by company name or ticker and show team results separately from provider matches in the same view. |
 | AI research chat | Answer questions about the selected company with inspectable sources. Report missing evidence. Do not edit research. |
@@ -16,10 +18,9 @@
 
 | Review | Questions to resolve |
 |---|---|
-| 01A · Team collaboration | Who can view, edit, verify or restore research? How will shared storage, synchronization, offline edits and conflicts work? |
 | 03A · Financial data providers | Which providers cover the target markets? What can the team retrieve, cache and share under the applicable terms? |
 | 03B · AI research chat | What evidence may be sent to a service, where may it be processed, and who can access chat history? |
-| 04 · Data protection | How will the team protect, back up and recover research and revision history? |
-| Technical approach | Qt 6, Qt WebEngine, Qt WebChannel, TypeScript and SQLite are candidates, not selections. A local database alone does not define team sharing. |
+| 04 · Data protection | How long may offline access last? How will the team protect, retain and recover drafts, research and revision history? |
+| Technical approach | Qt 6, Qt WebEngine, Qt WebChannel, TypeScript and SQLite are candidates, not selections. Shared storage and synchronization design remain open. |
 | Feature reviews | Decide data entry and imports, model assumptions and report formats within the relevant specifications. |
 | First release | Choose the smallest useful set of features and later phases independently of the documentation order. |

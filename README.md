@@ -16,6 +16,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 |---|---|
 | [Feature roadmap](docs/README.md) | All 23 planned specifications, grouped into five research areas, with review progress |
 | [Company workspace](docs/features/workspace/01-company-workspace.md) | The first approved workflow, including search examples, failure cases and acceptance criteria |
+| [Team collaboration](docs/features/workspace/01a-team-collaboration.md) | Per-company permissions, who changed each field, conflict resolution, private drafts and discussions |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.
