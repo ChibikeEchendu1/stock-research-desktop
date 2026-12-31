@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Feature roadmap](README.md) · [Product decisions](decisions.md)
 
-**Status:** All 23 feature specifications are approved. The plan is complete. No implementation has started.
+**Status:** All 24 specifications are approved, including [00 App foundations](features/foundations/00-app-foundations.md). No implementation has started. Each feature is built only once it has both an approved specification and an approved design.
 
 ## What the app is
 

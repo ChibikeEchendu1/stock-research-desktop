@@ -2,12 +2,13 @@
 
 [Project overview](../README.md) · [Plan summary](plan-summary.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**All 23 specifications approved. The plan is complete.** See the [plan summary](plan-summary.md). This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**All 24 specifications approved.** See the [plan summary](plan-summary.md). Each feature is built only once it has both an approved specification and an approved design. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
 | Area | Coverage |
 |---|---|
+| [Foundations](#foundations) | 00 |
 | [Workspace and shared tools](#workspace-and-shared-tools) | 01-04, including 01A, 03A and 03B |
 | [Understanding the business](#understanding-the-business) | 05-08 |
 | [Measuring the business](#measuring-the-business) | 09-12 |
@@ -15,6 +16,12 @@
 | [Reviewing and sharing research](#reviewing-and-sharing-research) | 19-20 |
 
 The original research workflow has 100 steps, not 100 engineering tasks. The **Steps** column maps them to 20 features. Three additions marked **New** cover team collaboration, financial data providers and AI research chat. Unlinked features are planned, not yet documented.
+
+## Foundations
+
+| ID | Feature | What the researcher can do | Steps |
+|---|---|---|---|
+| 00 | [App foundations](features/foundations/00-app-foundations.md) | App shell and navigation, supported systems, accounts and teams, sign-in, team service, sync, settings and team limits, errors and diagnostics, installation and updates, accessibility, formats and performance. **Approved.** | New |
 
 ## Workspace and shared tools
 
