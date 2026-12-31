@@ -1,8 +1,8 @@
 # Feature roadmap
 
-[Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
+[Project overview](../README.md) · [Plan summary](plan-summary.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**22 of 23 specifications approved.** Next: **20, Research reports**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**All 23 specifications approved. The plan is complete.** See the [plan summary](plan-summary.md). This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -62,7 +62,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | ID | Feature | What the researcher can do | Steps |
 |---|---|---|---|
 | 19 | [Research dashboard and chart notes](features/reviewing/19-research-dashboard-and-chart-notes.md) | Default dashboard with personal layouts, figure tracing, a since-last-visit panel, a price chart with labeled overlays, and dated chart notes. **Approved.** | 3, 99 |
-| 20 | Research reports | Produce a dated executive summary and define a possible detailed export with evidence, assumptions and limitations. | 5-6 |
+| 20 | [Research reports](features/reviewing/20-research-reports.md) | Executive summary and chosen-section detailed report from a frozen snapshot, review and publish workflow, PDF and Word export, fixed statement and labeled AI drafting. **Approved.** | 5-6 |
 
 ## Review standard
 
@@ -70,4 +70,4 @@ Each feature document covers purpose, workflow, inputs, outputs, required data, 
 
 Keep unknown values distinct from zero, actuals separate from forecasts, and periods, units, currencies and sources visible. Define calculations independently. Verify current regulatory and licensing requirements against primary sources before relying on them.
 
-After all feature reviews, reconcile shared rules, gaps, scope and deferred items in a consolidated plan before implementation begins.
+With all feature reviews complete, the shared rules, connections, workbook coverage and remaining decisions are reconciled in the [plan summary](plan-summary.md). Implementation has not begun.

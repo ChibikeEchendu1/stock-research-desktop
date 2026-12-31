@@ -37,6 +37,8 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Discounted cash flow and sensitivity](docs/features/financial/17-discounted-cash-flow-and-sensitivity.md) | Discount rate, terminal value, cross-checks and sensitivity analysis |
 | [Valuation comparison](docs/features/financial/18-valuation-comparison.md) | All methods against the current price, overall range, optional blend and snapshots |
 | [Research dashboard and chart notes](docs/features/reviewing/19-research-dashboard-and-chart-notes.md) | Company dashboard, figure tracing, price chart overlays and chart notes |
+| [Research reports](docs/features/reviewing/20-research-reports.md) | Executive summary, detailed report, review workflow and PDF and Word export |
+| [Plan summary](docs/plan-summary.md) | The whole plan on one page: principles, features, how they connect, workbook coverage and open decisions |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.
