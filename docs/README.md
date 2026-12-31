@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**7 of 23 specifications approved.** Next: **05, Company and leadership profile**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**8 of 23 specifications approved.** Next: **06, Operations and supply chain**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -32,7 +32,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 
 | ID | Feature | What the researcher can do | Steps |
 |---|---|---|---|
-| 05 | Company and leadership profile | Describe the company's history, leaders, board, products, customers and growth drivers. | 12-17 |
+| 05 | [Company and leadership profile](features/business/05-company-and-leadership-profile.md) | Leaders and board, history timeline, shared product list, catalysts with outcomes, trends and target markets. **Approved.** | 12-17 |
 | 06 | Operations and supply chain | Examine production, distribution, suppliers, commodities, R&D and intellectual property. | 19-23 |
 | 07 | Risk and disclosure review | Record litigation, regulation and ethics concerns; compare filings and track changes in disclosures. | 24-27 |
 | 08 | Competition and strategy | Compare competitors, customer experience, hiring, culture and sales; assess market position, product maturity, acquisitions and other strategic risks. | 18, 28-40 |
