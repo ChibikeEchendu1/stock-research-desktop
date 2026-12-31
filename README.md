@@ -35,6 +35,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Forecasts and linked statements](docs/features/financial/15-forecasts-and-linked-statements.md) | Driver-based linked forecasts, scenarios, reference versions and guidance comparison |
 | [Earnings and revenue valuations](docs/features/financial/16-earnings-and-revenue-valuations.md) | Multiple-based scenario estimates with referenced multiples, discounted to today |
 | [Discounted cash flow and sensitivity](docs/features/financial/17-discounted-cash-flow-and-sensitivity.md) | Discount rate, terminal value, cross-checks and sensitivity analysis |
+| [Valuation comparison](docs/features/financial/18-valuation-comparison.md) | All methods against the current price, overall range, optional blend and snapshots |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.

@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**20 of 23 specifications approved.** Next: **18, Valuation comparison**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**21 of 23 specifications approved.** Next: **19, Research dashboard and chart notes**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -55,7 +55,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | 15 | [Forecasts and linked statements](features/financial/15-forecasts-and-linked-statements.md) | Driver-based five-year model with quarters, linked statements and checks, scenarios, a versioned team reference and guidance comparison. **Approved.** | 87-92 |
 | 16 | [Earnings and revenue valuations](features/financial/16-earnings-and-revenue-valuations.md) | Five multiple-based methods with referenced low, middle and high multiples, scenario pairs, discounting to today and a stretch warning. **Approved.** | 93-94 |
 | 17 | [Discounted cash flow and sensitivity](features/financial/17-discounted-cash-flow-and-sensitivity.md) | Calculated discount rate, growth and exit-multiple terminal values with cross-checks, a sensitivity grid and a ranked input chart. **Approved.** | 95, 97 |
-| 18 | Valuation comparison | Compare methods and scenarios against a dated reference price; explain unavailable results rather than silently averaging them. | 96 |
+| 18 | [Valuation comparison](features/financial/18-valuation-comparison.md) | Range chart of seven methods against the dated price, n/m reasons, optional weighted blend, spread warning and frozen snapshots. **Approved.** | 96 |
 
 ## Reviewing and sharing research
 
