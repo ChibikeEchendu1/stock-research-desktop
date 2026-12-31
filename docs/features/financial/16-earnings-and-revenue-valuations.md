@@ -1,6 +1,6 @@
 # 16 | Earnings and revenue valuations
 
-**Approved · Windows and macOS · Forecasts from** [**15**](15-forecasts-and-linked-statements.md) **· Peer medians from** [**13**](13-stock-details-and-peer-comparison.md) **· Valuation history from** [**14**](14-financial-history-and-red-flags.md) **· Discount rate from 17**
+**Approved · Windows and macOS · Forecasts from** [**15**](15-forecasts-and-linked-statements.md) **· Peer medians from** [**13**](13-stock-details-and-peer-comparison.md) **· Valuation history from** [**14**](14-financial-history-and-red-flags.md) **· Discount rate from** [**17**](17-discounted-cash-flow-and-sensitivity.md)
 
 ## Purpose
 

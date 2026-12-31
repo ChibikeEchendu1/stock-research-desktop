@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 
-**19 of 23 specifications approved.** Next: **17, Discounted cash flow and sensitivity**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+**20 of 23 specifications approved.** Next: **18, Valuation comparison**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
 
 ## Research areas
 
@@ -54,7 +54,7 @@ The original research workflow has 100 steps, not 100 engineering tasks. The **S
 | 14 | [Financial history and red flags](features/financial/14-financial-history-and-red-flags.md) | Ten-year and twelve-quarter history, guidance track record, valuation history, seasonality, automatic checks, 8-K alerts and a red-flag checklist. **Approved.** | 73, 79-86, 98, 100 |
 | 15 | [Forecasts and linked statements](features/financial/15-forecasts-and-linked-statements.md) | Driver-based five-year model with quarters, linked statements and checks, scenarios, a versioned team reference and guidance comparison. **Approved.** | 87-92 |
 | 16 | [Earnings and revenue valuations](features/financial/16-earnings-and-revenue-valuations.md) | Five multiple-based methods with referenced low, middle and high multiples, scenario pairs, discounting to today and a stretch warning. **Approved.** | 93-94 |
-| 17 | Discounted cash flow and sensitivity | Examine projected cash flows, discount rates, terminal assumptions and how changing inputs affects estimates. | 95, 97 |
+| 17 | [Discounted cash flow and sensitivity](features/financial/17-discounted-cash-flow-and-sensitivity.md) | Calculated discount rate, growth and exit-multiple terminal values with cross-checks, a sensitivity grid and a ranked input chart. **Approved.** | 95, 97 |
 | 18 | Valuation comparison | Compare methods and scenarios against a dated reference price; explain unavailable results rather than silently averaging them. | 96 |
 
 ## Reviewing and sharing research
