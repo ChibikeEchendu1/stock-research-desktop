@@ -32,6 +32,7 @@ Teammates will save revisions and review conflicting edits before overwriting on
 | [Operating trends and milestones](docs/features/measuring/12-operating-trends-and-milestones.md) | Operating metrics, economic indicators, long-term trends, social followers and milestones |
 | [Stock details and peer comparison](docs/features/financial/13-stock-details-and-peer-comparison.md) | Dated stock figures, peer growth and margins, valuation multiples and median-based peer summaries |
 | [Financial history and red flags](docs/features/financial/14-financial-history-and-red-flags.md) | Multi-year history, guidance track record, seasonality and accounting red flags |
+| [Forecasts and linked statements](docs/features/financial/15-forecasts-and-linked-statements.md) | Driver-based linked forecasts, scenarios, reference versions and guidance comparison |
 | [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
 
 The app is for research and analysis, not brokerage execution or investment recommendations.
