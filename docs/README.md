@@ -1,0 +1,73 @@
+# Feature roadmap
+
+[Project overview](../README.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
+
+**1 of 23 specifications approved.** Next: **01A, Team collaboration**. This is the documentation order, not a release schedule. Approval concerns the specification, not the implementation.
+
+## Research areas
+
+| Area | Coverage |
+|---|---|
+| [Workspace and shared tools](#workspace-and-shared-tools) | 01-04, including 01A, 03A and 03B |
+| [Understanding the business](#understanding-the-business) | 05-08 |
+| [Measuring the business](#measuring-the-business) | 09-12 |
+| [Financial analysis and valuation](#financial-analysis-and-valuation) | 13-18 |
+| [Reviewing and sharing research](#reviewing-and-sharing-research) | 19-20 |
+
+The original research workflow has 100 steps, not 100 engineering tasks. The **Steps** column maps them to 20 features. Three additions marked **New** cover team collaboration, financial data providers and AI research chat. Unlinked features are planned, not yet documented.
+
+## Workspace and shared tools
+
+| ID | Feature | What the researcher can do | Steps |
+|---|---|---|---|
+| 01 | [Company workspace](features/workspace/01-company-workspace.md) | Find, open and add companies; maintain company identity, listings, currency, markets and peers. **Approved.** | 1, 4 |
+| 01A | Team collaboration | Share research, review saved revisions and resolve conflicting edits. | New |
+| 02 | Guided research and progress | Navigate topics, find help, record notes, mark work complete or not applicable, and resume where work stopped. | 2, 8-10 |
+| 03 | Sources and evidence | Attach dated references to answers and figures; distinguish reported facts, estimates, assumptions and calculated results. | 11, 41, 71 |
+| 03A | Financial data providers | Compare providers, define permitted lookup and data use, and handle matching, freshness, attribution and outages. | New |
+| 03B | AI research chat | Ask questions about the open company and verify answers against accessible sources without changing research. | New |
+| 04 | Data protection and recovery | Decide how to protect saved research, back it up and restore it without losing work. | 7 |
+
+## Understanding the business
+
+| ID | Feature | What the researcher can do | Steps |
+|---|---|---|---|
+| 05 | Company and leadership profile | Describe the company's history, leaders, board, products, customers and growth drivers. | 12-17 |
+| 06 | Operations and supply chain | Examine production, distribution, suppliers, commodities, R&D and intellectual property. | 19-23 |
+| 07 | Risk and disclosure review | Record litigation, regulation and ethics concerns; compare filings and track changes in disclosures. | 24-27 |
+| 08 | Competition and strategy | Compare competitors, customer experience, hiring, culture and sales; assess market position, product maturity, acquisitions and other strategic risks. | 18, 28-40 |
+
+## Measuring the business
+
+| ID | Feature | What the researcher can do | Steps |
+|---|---|---|---|
+| 09 | Market size and exposure | Compare addressable markets, growth and market share; break down revenue by country, industry, product and currency exposure. | 42-48 |
+| 10 | Unit economics and customers | Relate price and volume to input costs, inventory, incentives, customer lifetime value and concentration. | 49-54 |
+| 11 | Ownership and workforce | Track shareholders, insider activity, headcount, turnover, hiring and employee assessments of leadership. | 55-61 |
+| 12 | Operating trends and milestones | Review cycles, structural trends, active users, audience growth, milestones and company-specific metrics over time. | 62-70 |
+
+## Financial analysis and valuation
+
+| ID | Feature | What the researcher can do | Steps |
+|---|---|---|---|
+| 13 | Stock details and peer comparison | Compare dated stock information, revenue and earnings growth, margins and valuation multiples across peers. | 72, 74-78 |
+| 14 | Financial history and red flags | Compare guidance with results, inspect historical performance and seasonality, and flag accounting or audit concerns. | 73, 79-86, 98, 100 |
+| 15 | Forecasts and linked statements | Model revenue, income, balance sheet, deferred revenue and cash flows; reconcile quarterly and annual views. | 87-92 |
+| 16 | Earnings and revenue valuations | Explore how different earnings and revenue multiples affect scenario estimates. | 93-94 |
+| 17 | Discounted cash flow and sensitivity | Examine projected cash flows, discount rates, terminal assumptions and how changing inputs affects estimates. | 95, 97 |
+| 18 | Valuation comparison | Compare methods and scenarios against a dated reference price; explain unavailable results rather than silently averaging them. | 96 |
+
+## Reviewing and sharing research
+
+| ID | Feature | What the researcher can do | Steps |
+|---|---|---|---|
+| 19 | Research dashboard and chart notes | Explore linked charts and trends, trace figures to their inputs and record observations about price charts. | 3, 99 |
+| 20 | Research reports | Produce a dated executive summary and define a possible detailed export with evidence, assumptions and limitations. | 5-6 |
+
+## Review standard
+
+Each feature document covers purpose, workflow, inputs, outputs, required data, rules or calculations, source-step adaptations, edge cases, testable acceptance criteria and open questions. Review one feature at a time. Link approved specifications here and update the [decision record](decisions.md).
+
+Keep unknown values distinct from zero, actuals separate from forecasts, and periods, units, currencies and sources visible. Define calculations independently. Verify current regulatory and licensing requirements against primary sources before relying on them.
+
+After all feature reviews, reconcile shared rules, gaps, scope and deferred items in a consolidated plan before implementation begins.

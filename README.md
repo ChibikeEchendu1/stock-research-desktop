@@ -1,0 +1,21 @@
+# Stock Research Desktop
+
+A planned Windows and macOS app for teams researching public companies. The goal is to keep business research, financial models and the evidence behind them in one shared workspace.
+
+**Status: product planning.** This repository contains specifications, not a runnable application. C++ and React are confirmed; the desktop framework, storage and service providers are still open.
+
+## How the workspace will work
+
+Search by company name or ticker and see existing team research separately from financial data provider results. Open a shared company profile or start an unverified one if no match is available. When a company trades on multiple exchanges, keep the business research together and the listing details separate.
+
+Teammates will save revisions and review conflicting edits before overwriting one another's work. A read-only AI panel will answer questions about the selected company with citations, without changing the research.
+
+## Documentation
+
+| Start here | What you will find |
+|---|---|
+| [Feature roadmap](docs/README.md) | All 23 planned specifications, grouped into five research areas, with review progress |
+| [Company workspace](docs/features/workspace/01-company-workspace.md) | The first approved workflow, including search examples, failure cases and acceptance criteria |
+| [Product decisions](docs/decisions.md) | Agreed requirements and questions still open before implementation |
+
+The app is for research and analysis, not brokerage execution or investment recommendations.
