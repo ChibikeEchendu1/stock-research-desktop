@@ -1,6 +1,6 @@
 # 00 | App foundations
 
-**In review · App foundations only · 31 December 2026**
+**Approved · App foundations only · 31 December 2026**
 
 **Build amendment 1.** Sections [1.1](#11-implementation-scope) and [1.2](#12-build-order-and-environments) define the work and its order. [Section 4](#4-identity-and-access) assigns the browser pages. Sections 7, 9 and 10 clarify the existing limits, retention, reference machines and dependency versions. The specification and its acceptance criteria are unchanged.
 
@@ -421,4 +421,4 @@ Official sources reviewed 31 December 2026. The major versions below are the sel
 
 The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and availability monitoring. Report measured availability after deployment. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
 
-The earlier approval of 00 does not cover this amendment. The design is **In review** and the build is blocked until the user re-approves it, the build chat rechecks the gate and the user says **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
+The user re-approved this design for 00, including build amendment 1, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
