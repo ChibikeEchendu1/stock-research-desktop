@@ -1,4 +1,4 @@
-# MillsWay Analyst: feature roadmap
+# Millsway Analyst: feature roadmap
 
 [Project overview](../README.md) · [Plan summary](plan-summary.md) · [Product decisions](decisions.md) · [First approved specification](features/workspace/01-company-workspace.md)
 

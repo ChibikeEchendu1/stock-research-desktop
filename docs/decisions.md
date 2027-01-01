@@ -6,7 +6,7 @@
 
 | Topic | Decision |
 |---|---|
-| Product name | MillsWay Analyst (user decision, 1 January 2027), one of four MillsWay apps with MillsWay Forensic, MillsWay Business and MillsWay Estate. The repository name is unchanged. |
+| Product name | Millsway Analyst (user decision, 1 January 2027), one of four Millsway apps with Millsway Forensic, Millsway Business and Millsway Estate. The repository name is unchanged. |
 | Platforms and stack | Build a Windows and macOS desktop app using C++ and React. Finish the plan before implementation. |
 | [Team access](features/workspace/01a-team-collaboration.md) | Maintain one searchable library with explicit company grants. Assign Editor or Viewer separately per company. Owners manage membership and grants. Viewers can comment and reply but cannot edit research. Editors and Owners can resolve and reopen discussions. |
 | Version history | Record each save's author, time and field changes. Keep earlier versions and warn about conflicting edits. Only an Owner with company access can restore a version, as a new save with a required reason. |
