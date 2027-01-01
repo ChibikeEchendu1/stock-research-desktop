@@ -95,6 +95,15 @@ td:first-child{font-weight:550}
 .left{margin-right:auto}
 .side .line{border-top:1px solid var(--line);margin:16px 0 0}
 .scale{max-width:970px;margin:auto}
+.appicon{width:24px;height:24px;flex-shrink:0}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;background:var(--paper)}
+.sw i{display:block;height:34px;border-radius:5px;margin-bottom:6px;border:1px solid var(--line)}
+.tiles{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.tiles figure{display:grid;gap:6px;justify-items:center;font-size:12.5px;color:var(--muted)}
+.field{display:grid;gap:4px;font-size:14px}
+.field .box{border:1px solid var(--edge);border-radius:6px;padding:8px 10px;min-height:38px;background:var(--paper)}
+.field label{font-weight:600}
 footer{padding:28px 0 42px}
 @container (max-width:1119px){
  .shell{grid-template-columns:208px minmax(0,1fr)}
@@ -109,15 +118,31 @@ footer{padding:28px 0 42px}
  .toolbar,.row{gap:10px}.query{max-width:none}.toolbar{padding:12px 16px}
 }
 @container (max-width:500px){
- .query{order:3;flex-basis:100%}.sync{order:4}.avatar{margin-left:auto}
+ .query{order:3;flex-basis:100%}.sync{order:4}.avatar{margin-left:auto}.appicon{display:none}
  .actions .left{flex-basis:100%}.panel{padding:0 16px 16px}
 }
 @media(max-width:920px){.pair{grid-template-columns:1fr}}
 @media print{body{background:white}.frame{box-shadow:none}.pair{display:block}figure{break-inside:avoid}nav{display:none}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="i-atile-full" viewBox="0 0 100 100">
+  <defs><linearGradient id="atilegrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0255CD"/><stop offset=".5" stop-color="#022D8A"/><stop offset="1" stop-color="#011D67"/></linearGradient>
+  <linearGradient id="afoldgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#92C8FC"/><stop offset="1" stop-color="#65AFFB"/></linearGradient></defs>
+  <path d="M21 0H74L100 26V79a21 21 0 0 1-21 21H21A21 21 0 0 1 0 79V21A21 21 0 0 1 21 0z" fill="url(#atilegrad)"/>
+  <path d="M74 0L100 26H74z" fill="url(#afoldgrad)"/>
+  <path d="M22 80V28H36L50 49L64 28H78V80H66V44L50 64L34 44V80Z" fill="#fff"/>
+  <g fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M42 61V78M50 67V79M58 57V77"/><rect x="39" y="64" width="6" height="10" stroke="none"/><rect x="47" y="69" width="6" height="7" stroke="none"/><rect x="55" y="60" width="6" height="10" stroke="none"/></g>
+ </symbol>
+ <symbol id="i-atile" viewBox="0 0 100 100">
+  <path d="M21 0H74L100 26V79a21 21 0 0 1-21 21H21A21 21 0 0 1 0 79V21A21 21 0 0 1 21 0z" fill="#022D8A"/>
+  <path d="M74 0L100 26H74z" fill="#92C8FC"/>
+  <path d="M18 82V26H36L50 46L64 26H82V82H68V46L50 68L32 46V82Z" fill="#fff"/>
+  <g fill="#fff"><rect x="38" y="64" width="7" height="14"/><rect x="47" y="70" width="7" height="8"/><rect x="56" y="63" width="7" height="15"/></g>
+ </symbol>
+</svg>
 <header>
   <div><p class="kicker">00 / Design review</p><h1>App foundations</h1></div>
-  <nav aria-label="Screen studies"><a href="#work">Workspace</a><a href="#review">Draft review</a><a href="#access">Access</a><a href="#limits">Team limits</a></nav>
+  <nav aria-label="Screen studies"><a href="#work">Workspace</a><a href="#review">Draft review</a><a href="#access">Access</a><a href="#limits">Team limits</a><a href="#shell">Millsway shell</a></nav>
 </header>
 <main>
 <p>Static screen studies with fictional data. The links above jump between examples; the controls inside them are illustrations.</p>
@@ -256,6 +281,93 @@ footer{padding:28px 0 42px}
         <div class="actions"><span class="button">Cancel</span><span class="button primary">Save team limit</span></div>
       </div>
     </div>
+  </div>
+</figure>
+<figure id="shell">
+  <figcaption class="caption"><b>06 / Amendment 8: theme, name and app icon slot</b><span>Light and dark · The shell reads named theme tokens; the Millsway Analyst values are unchanged. The icon is a placeholder drawn schematically for layout only.</span></figcaption>
+  <div class="pair">
+    <div class="frame">
+      <div class="toolbar">
+        <svg class="appicon" viewBox="0 0 100 100" role="img" aria-label="Millsway Analyst"><use href="#i-atile"/></svg>
+        <div class="team"><span class="mark">N</span>Northwind Research ▾</div>
+        <div class="query"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>Search companies and topics <kbd>⌘ K</kbd></div>
+        <div class="sync"><b class="good">✓ Online</b> Synced 10:42 MST · 7 days left</div>
+        <span class="link">Notices</span><span class="avatar">AR</span>
+      </div>
+      <div class="body">
+        <h3>Top bar with the app icon</h3>
+        <p class="small thin">The icon is decorative and 24 px, before the team selector. At 500 logical px and below it is the first thing hidden.</p>
+      </div>
+    </div>
+    <div class="frame dark">
+      <div class="toolbar">
+        <svg class="appicon" viewBox="0 0 100 100" role="img" aria-label="Millsway Analyst"><use href="#i-atile"/></svg>
+        <div class="team"><span class="mark">N</span>Northwind Research ▾</div>
+        <div class="query"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>Search companies and topics <kbd>Ctrl K</kbd></div>
+        <div class="sync"><b class="good">✓ Online</b> Synced 10:42 MST · 7 days left</div>
+        <span class="link">Notices</span><span class="avatar">AR</span>
+      </div>
+      <div class="body">
+        <h3>Same bar in the dark appearance</h3>
+        <p class="small thin">The tile keeps its artwork; its gradient moves one step deeper.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pair spaced">
+    <div class="frame"><div class="body">
+      <div class="row space"><h3>Millsway Analyst theme</h3><span class="small">Values as in 2.3 · unchanged</span></div>
+      <div class="sw pad">
+        <div><i style="background:#F4F7FB"></i>Canvas<br>#F4F7FB</div><div><i style="background:#FFFFFF"></i>Surface<br>#FFFFFF</div>
+        <div><i style="background:#18263B"></i>Ink<br>#18263B</div><div><i style="background:#52637A"></i>Secondary<br>#52637A</div>
+        <div><i style="background:#1557B0"></i>Accent<br>#1557B0</div><div><i style="background:#E6F0FF"></i>Selection<br>#E6F0FF</div>
+        <div><i style="background:#086653"></i>Positive<br>#086653</div><div><i style="background:#8C4A09"></i>Caution<br>#8C4A09</div>
+        <div><i style="background:#B52A37"></i>Error<br>#B52A37</div><div><i style="background:#687990"></i>Control border<br>#687990</div>
+      </div>
+      <p class="small pad">On-accent text is white. Status colours always come with an icon and words.</p>
+    </div></div>
+    <div class="frame dark"><div class="body">
+      <div class="row space"><h3>Dark appearance</h3><span class="small">Values as in 2.3 · unchanged</span></div>
+      <div class="sw pad">
+        <div><i style="background:#101925"></i>Canvas<br>#101925</div><div><i style="background:#172436"></i>Surface<br>#172436</div>
+        <div><i style="background:#EEF3FB"></i>Ink<br>#EEF3FB</div><div><i style="background:#ADC0D8"></i>Secondary<br>#ADC0D8</div>
+        <div><i style="background:#8BBCFF"></i>Accent<br>#8BBCFF</div><div><i style="background:#213959"></i>Selection<br>#213959</div>
+        <div><i style="background:#6ADAC0"></i>Positive<br>#6ADAC0</div><div><i style="background:#FFC774"></i>Caution<br>#FFC774</div>
+        <div><i style="background:#FF939D"></i>Error<br>#FF939D</div><div><i style="background:#788DA8"></i>Control border<br>#788DA8</div>
+      </div>
+      <p class="small pad">On-accent text is the dark canvas ink, #101925.</p>
+    </div></div>
+  </div>
+  <div class="pair spaced">
+    <div class="frame"><div class="body" style="max-width:480px;margin:auto">
+      <div class="row"><svg width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Millsway Analyst"><use href="#i-atile-full"/></svg><b style="font-size:17px">Millsway Analyst</b></div>
+      <h2 class="pad">Sign in to Millsway Analyst</h2>
+      <div class="stack pad">
+        <div class="field"><label>Email</label><div class="box">ari@example.com</div></div>
+        <div class="field"><label>Password</label><div class="box">••••••••••••</div></div>
+        <div class="actions" style="margin-top:4px;border:0;padding:0"><span class="button left">Cancel</span><span class="button primary">Sign in</span></div>
+      </div>
+      <p class="small pad">Each browser page opens with the icon and name of the app that requested sign-in.</p>
+    </div></div>
+    <div class="frame"><div class="body">
+      <h3>App icon slot</h3>
+      <div class="tiles pad">
+        <figure><svg width="128" height="128" viewBox="0 0 100 100" role="img" aria-label="Millsway Analyst placeholder icon, 128 px"><use href="#i-atile-full"/></svg>128 px</figure>
+        <figure><svg width="64" height="64" viewBox="0 0 100 100" role="img" aria-label="Placeholder icon, 64 px"><use href="#i-atile-full"/></svg>64 px</figure>
+        <figure><svg width="48" height="48" viewBox="0 0 100 100" role="img" aria-label="Placeholder icon, 48 px"><use href="#i-atile-full"/></svg>48 px</figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100" role="img" aria-label="Small placeholder icon, 32 px"><use href="#i-atile"/></svg>32 px · small master</figure>
+        <figure><svg width="24" height="24" viewBox="0 0 100 100" role="img" aria-label="Small placeholder icon, 24 px"><use href="#i-atile"/></svg>24 px · top bar</figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100" role="img" aria-label="Small placeholder icon, 16 px"><use href="#i-atile"/></svg>16 px</figure>
+      </div>
+      <div class="group spaced"><h4>Lockup</h4>
+        <div class="row pad"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-atile"/></svg><b style="font-size:20px">Millsway Analyst</b></div>
+        <p class="small pad">Live text in the UI font until a logotype is drawn. The draft has no wordmark; any wordmark added later reads Millsway.</p></div>
+      <ul class="small">
+        <li>One vector master per app; the raster drafts are reference only.</li>
+        <li>Rounded-square tile in the app colour with a folded top-right corner and a white geometric M; white artwork at 4.5:1 or more against every tile stop under it (lightest stop 6.60:1).</li>
+        <li>Below 48 px use a flat small master with a heavier M and bolder bars.</li>
+        <li>Default and dark appearances, plus a single-colour silhouette.</li>
+      </ul>
+    </div></div>
   </div>
 </figure>
 <footer>Design 00 · In review · Examples illustrate shared app behavior, not feature approval or live market data.</footer>

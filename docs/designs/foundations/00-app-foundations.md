@@ -16,6 +16,8 @@
 
 **Build amendment 7 · Approved · 1 January 2027.** [Step 3 screen text](#step-3-screen-text) records the reviewed wording, including the Feature column and the two approved rules for work status and removal messages.
 
+**Build amendment 8 · Approved · 1 January 2027.** [Theme, name and app icon slot](#amendment-8-theme-name-and-app-icon-slot) make the shell take its colours from a per-app theme, use the Millsway name and reserve an app icon slot. [Section 4](#4-identity-and-access) notes that the account and team service is shared, and the [account emails](#account-email-wording) say “Millsway”. The specification, its acceptance criteria and the Millsway Analyst look are unchanged.
+
 [Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
 
 **The central promise:** a researcher always knows which team and company they are viewing, whether their work is private or shared, and how to recover it. Opening a second window, losing connectivity or installing an update must not change any of those answers silently.
@@ -172,6 +174,37 @@ Use system UI type in relative units: 24/32 page title, 18/26 section, 15/22 bod
 
 English keyed resources with plural variants, no string concatenation across translations. Format numbers and dates from the OS locale or independent personal overrides. Serialize quantity as a decimal string with unit, ISO currency code where applicable, scale and period; reject ambiguous pasted separators rather than guessing. Store instants in UTC and display local date, time and zone with UTC on demand. Calendar dates, fiscal quarters, years and partial dates do not shift with time zone or acquire guessed precision. Label conversions and scenario estimates; no price targets, trade signals or recommendations.
 
+### Amendment 8: theme, name and app icon slot
+
+**Amendment 8 · Approved.** This amendment changes the shared shell only. The colours in 2.3 stay as they are.
+
+**Per-app theme.** The shell takes every colour from named theme tokens: canvas, surface, ink, secondary, accent, selection, positive, caution, error, control border and on-accent. No component, chart or screen study contains a colour literal, and no token or style is named for a hue. The table in [2.3](#23-shared-components-and-presentation) is the Millsway Analyst theme, a restrained blue, and its values are unchanged. A Millsway app supplies its own values for the same names and may add tokens of its own; the Analyst theme adds none. Every theme meets the rules of 2.3 in both appearances: WCAG 2.2 AA contrast, never colour alone, and error, warning and status colours that stay distinct from the accent.
+
+**Name.** The product is **Millsway Analyst**. The brand is written “Millsway”, with a capital M and a lowercase w. The app names itself in the Mac App menu, the neutral title of locked windows, the installer, the updater and the Store listing, Help → About, and at the top of every browser page, which shows the icon and name of the app that requested sign-in. The sign-in page heading reads “Sign in to Millsway Analyst”. Account emails say “Millsway” (see [account email wording](#account-email-wording)).
+
+**App icon slot.** The top bar shows the app icon alone, decorative and 24 px, before the team selector. It is the first thing hidden in the narrowest top-bar layout (500 logical px and below). The artwork is a placeholder until the user approves a final version; nothing in the app depends on its details.
+
+**Current draft (placeholder).** A rounded-square tile in deep sapphire with a folded top-right corner, a crisp white geometric M and three candlesticks standing in the M's lower V. The user may still ask for small changes; the artwork is not approved. The draft has no wordmark; any wordmark added later reads **Millsway**.
+
+| Item | Rule |
+|---|---|
+| Master | One vector master, `packaging/icons/millsway-analyst.svg`, drawn on a 1024 × 1024 grid as a redraw of the current draft. No new concepts. Raster drafts are reference only and never ship. |
+| Tile | Rounded square in the app sapphire with a soft diagonal gradient from a lighter blue at top left to a deep navy at bottom right, and a lighter folded corner at top right. The fold sits clear of the M and the candlesticks and is decoration only: nothing identifies the app by the fold alone. The redraw sets the corner radius, the fold geometry and the final stops. The M and the candlesticks are pure white. |
+| Artwork contrast | White against every tile stop under the artwork at 4.5:1 or more. The draft's lightest such stop (about `#0255CD`) gives 6.60:1, its middle (about `#022D8A`) 12.03:1 and its deepest (about `#011D67`) 15.30:1. The fold is lighter (about `#65AFFB` to `#92C8FC`) and carries no artwork, so no contrast is required of it. |
+| Appearances | Default and dark. Dark keeps the artwork and moves the tile gradient one step deeper. A single-colour silhouette serves monochrome, tinted and high-contrast surfaces. |
+| Small sizes | Below 48 px use `millsway-analyst-small.svg`: flat tile without gradient, a heavier M, and the candlesticks reduced to three bold bars without wicks. If the bars cannot stay distinct at 16 px, drop them and keep the M. The fold becomes a flat lighter corner with no shadow at 32 and 24 px and may be dropped at 16 px. Test at 16, 20, 24 and 32 px in grayscale and both appearances. |
+| Wordmark | The lockup is the icon plus “Millsway Analyst” as live text in the UI font until a logotype is drawn. It reads “Millsway”, with a capital M only. It appears on sign-in pages, About, the installer and the Store listing. The top bar shows the icon alone at 24 px. |
+| Output | Generate every raster from the masters at build time; do not check in generated files. |
+
+| Surface | Sizes |
+|---|---|
+| macOS app icon | 16, 32, 128, 256, 512 px at 1× and 2× (up to 1024), built into the app bundle |
+| Windows package | Square44x44 and Square150x150 logos and the Store logo at 100–400% scale, plus unplated target sizes 16, 24, 32, 48 and 256 |
+| In the app | 24 px (top bar, decorative), 32 px (menus), 48–64 px (browser pages, locked screen), 128 px (About) |
+| Installer and listings | Full-bleed 1024 px master per the store and notarization requirements |
+
+The icon must stay distinguishable from the other Millsway icons in a dock or taskbar that holds several: a different tile colour and a different symbol. Colour is not the only difference. The icons are tested side by side at 16, 24 and 32 px under grayscale and simulated colour-vision deficiencies, and a reviewer must be able to tell them apart by shape alone.
+
 ## 3. Architecture and trust boundaries
 
 ```text
@@ -256,6 +289,8 @@ Service only in 00. Register one synthetic test connector. Desktop connector scr
 
 ## 4. Identity and access
 
+**Amendment 8 · Approved.** The account and team service is shared with other Millsway apps as specified in their own repositories. Each browser page opens with the icon and name of the app that requested sign-in. The delete-account note (`account.deleteNote` in [step 3 screen text](#step-3-screen-text)) names the Millsway account and adds one sentence: “Deleting it also ends your sign-in to every other Millsway app that uses it.”
+
 **Browser pages.** The team service renders **ASP.NET Core 10 Razor Pages** (`.cshtml` and C# PageModels) using Identity and the same membership services as the API. Open them in the system browser, never the privileged WebView. React shows a waiting state, **Cancel** and **Retry**; the desktop never collects passwords, authenticator keys or recovery codes. Use a single column up to 480 logical px wide, section 2.3 tokens, a page heading, labelled fields, linked validation summary, one primary action and a cancel/back link. Support keyboard, screen readers and 200% text.
 
 | Browser page | Actions and outcome |
@@ -274,6 +309,8 @@ Serve pages over HTTPS with secure, HttpOnly session cookies, no caching or thir
 Refresh sign-in expires after 30 days unused or 90 days total, whichever comes first. Require browser sign-in again and keep local drafts. Account deletion, authenticator changes and password changes require **fresh verification**: the user must have signed in within the last 10 minutes.
 
 **Signing in again.** When the same account completes a new sign-in on the same app installation, end that installation's previous device session and revoke its refresh tokens. **My devices** immediately shows a single entry for that installation. Other installations remain signed in. After a sign-out, returning still requires a full sign-in as a new device. See [account deletion on other devices](#6-synchronization-offline-access-and-recovery) and [account email wording](#account-email-wording).
+
+**Computer identifier · Amendment 8 · Approved.** When more than one Millsway app is installed on a computer, each records the same random computer identifier in a per-user, non-secret file, so My devices can show that computer once. The identifier grants no access, never replaces a session and is not derived from the computer's name or hardware.
 
 ### Common-password list
 
@@ -447,42 +484,44 @@ The bell offers **All** and **Unread** filters and **Mark all read**. Each link 
 
 Reviewed against the [14 templates](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/7a939832496114d298db647444985a11b070321d/service/domain/Mail/MailTemplates.cs) and [field catalog](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/7a939832496114d298db647444985a11b070321d/service/domain/Mail/MailCatalog.cs) at `7a93983`. The copy below replaces the wording there, not the events or recipients. Use plain text. Braces mark existing account fields or the fixed passages defined below. Keep names and labels on one line. Use the service's actual UTC times, for example `1 January 2027 at 09:00 UTC`. Never include research, attachments, passwords, authenticator secrets, recovery codes, session tokens or keys.
 
+**Amendment 8 · Approved.** The account service is shared with other Millsway apps (section 4), so an account message cannot name one app. These tables say “Millsway” and “your Millsway account” where the reviewed wording said “Stock Research”, and invitations say “a team on Millsway”. Only `new_device` names an app, through the typed field `{appName}`, which carries one of the allowlisted product names from the app that signed in, for example “Millsway Analyst”. The messages call a device a computer, so that every Millsway app sends identical account messages. Events, recipients, links and lifetimes are unchanged.
+
 **Requests and invitations.** Put `{link}` on its own line. It is the only action link. Use the expiry set at issue, not a new interval from delivery. For the four account requests, replace `{expiry}` with “Only the latest link for this request works. You can use it once, before {expiresAt}.” A resent invitation replaces the old one; cancellation invalidates it.
 
 | Template and lifetime | Subject | Body |
 |---|---|---|
-| `invitation` · 7 days | You have been invited to a team on Stock Research | {inviterName} invited you to join the team "{teamName}" on Stock Research. Open the link and sign in with this email address to review the invitation. {link} You only join if you select "Join team". The invitation expires on {expiresAt}. If you weren't expecting it, ignore this email. |
-| `verify_email` · 24 hours | Verify your email address for Stock Research | Hello {displayName}, please confirm your email address for Stock Research. Open the link and select "Verify email address". {link} {expiry} If you didn't request verification, ignore this email. |
-| `reset_password` · 1 hour | Reset your Stock Research password | We received a request to reset your Stock Research password. Open the link to choose a new password. {link} {expiry} If you didn't request a reset, ignore this email. The request alone doesn't change your password. |
-| `change_email_confirm` · 1 hour | Confirm your new email address for Stock Research | To use this address for your Stock Research account, open the link and select "Change email address". {link} {expiry} If you didn't request this change, don't open the link. |
-| `delete_account_confirm` · 1 hour | Confirm deletion of your Stock Research account | To delete your Stock Research account, open the link, sign in again if asked and select "Delete my account". Opening the link alone won't delete your account. {link} {expiry} After deletion, other signed-in devices will erase this account's local data, including unshared drafts, when they next connect to Stock Research. If you didn't request this, don't open the link. |
+| `invitation` · 7 days | You have been invited to a team on Millsway | {inviterName} invited you to join the team "{teamName}" on Millsway. Open the link and sign in with this email address to review the invitation. {link} You only join if you select "Join team". The invitation expires on {expiresAt}. If you weren't expecting it, ignore this email. |
+| `verify_email` · 24 hours | Verify your email address for Millsway | Hello {displayName}, please confirm your email address for Millsway. Open the link and select "Verify email address". {link} {expiry} If you didn't request verification, ignore this email. |
+| `reset_password` · 1 hour | Reset your Millsway password | We received a request to reset your Millsway password. Open the link to choose a new password. {link} {expiry} If you didn't request a reset, ignore this email. The request alone doesn't change your password. |
+| `change_email_confirm` · 1 hour | Confirm your new email address for Millsway | To use this address for your Millsway account, open the link and select "Change email address". {link} {expiry} If you didn't request this change, don't open the link. |
+| `delete_account_confirm` · 1 hour | Confirm deletion of your Millsway account | To delete your Millsway account, open the link, sign in again if asked and select "Delete my account". Opening the link alone won't delete your account. {link} {expiry} After deletion, other signed-in computers will erase this account's local data, including unshared drafts, when they next connect to Millsway. If you didn't request this, don't open the link. |
 
-**Security notices.** These report completed events and contain no links. Replace `{safety}` with “If this wasn't you, open Stock Research directly. In My devices, sign out any device you don't recognize. If you use a Stock Research password, reset it from the sign-in page. If you belong to a team, tell a team Owner.” Send `email_changed` to both addresses without printing either address in the body.
+**Security notices.** These report completed events and contain no links. Replace `{safety}` with “If this wasn't you, open your Millsway app directly. In My devices, sign out any computer you don't recognize. If you use a Millsway password, reset it from the sign-in page. If you belong to a team, tell a team Owner.” Send `email_changed` to both addresses without printing either address in the body.
 
 | Template | Subject | Body |
 |---|---|---|
-| `email_changed` | Your Stock Research email address was changed | The email address for your Stock Research account changed on {occurredAt}. We sent this notice to both the old and new addresses. {safety} |
-| `account_deleted` | Your Stock Research account was deleted | Your Stock Research account was deleted on {occurredAt}. Your sign-in and contact details were removed. Work you shared stays with your teams under the name recorded at each save, marked Former member. Other signed-in devices will erase this account's local data, including unshared drafts, when they next connect to Stock Research. |
-| `password_changed` | Stock Research password update | {passwordEvent} {safety} |
-| `two_step_changed` | Two-step verification changed on your Stock Research account | {verificationEvent} {safety} |
-| `recovery_codes_regenerated` | New recovery codes for your Stock Research account | New recovery codes were created for your Stock Research account on {occurredAt}. Your old codes no longer work. {safety} |
-| `recovery_code_used` | A recovery code was used on your Stock Research account | A recovery code was used for your Stock Research account on {occurredAt}. Unused codes at that time: {remaining}. To finish signing in with a recovery code, you need to set up your authenticator again. {safety} |
-| `new_device` | New sign-in to your Stock Research account | Someone signed in to your Stock Research account on {occurredAt}. Device: {deviceName} ({platform}). {safety} |
-| `work_account_linked` | A work account was linked to your Stock Research account | A {provider} work account was linked to your Stock Research account on {occurredAt}. You can use it to sign in where your team allows it. {safety} |
-| `work_account_unlinked` | A work account was unlinked from your Stock Research account | A {provider} work account was unlinked from your Stock Research account on {occurredAt}. You can no longer use it to sign in to this account. {safety} |
+| `email_changed` | Your Millsway email address was changed | The email address for your Millsway account changed on {occurredAt}. We sent this notice to both the old and new addresses. {safety} |
+| `account_deleted` | Your Millsway account was deleted | Your Millsway account was deleted on {occurredAt}. Your sign-in and contact details were removed. Work you shared stays with your teams under the name recorded at each save, marked Former member. Other signed-in computers will erase this account's local data, including unshared drafts, when they next connect to Millsway. |
+| `password_changed` | Millsway password update | {passwordEvent} {safety} |
+| `two_step_changed` | Two-step verification changed on your Millsway account | {verificationEvent} {safety} |
+| `recovery_codes_regenerated` | New recovery codes for your Millsway account | New recovery codes were created for your Millsway account on {occurredAt}. Your old codes no longer work. {safety} |
+| `recovery_code_used` | A recovery code was used on your Millsway account | A recovery code was used for your Millsway account on {occurredAt}. Unused codes at that time: {remaining}. To finish signing in with a recovery code, you need to set up your authenticator again. {safety} |
+| `new_device` | New sign-in to your Millsway account | Someone signed in to your Millsway account on {occurredAt}. App: {appName}. Computer: {deviceName} ({platform}). {safety} |
+| `work_account_linked` | A work account was linked to your Millsway account | A {provider} work account was linked to your Millsway account on {occurredAt}. You can use it to sign in where your team allows it. {safety} |
+| `work_account_unlinked` | A work account was unlinked from your Millsway account | A {provider} work account was unlinked from your Millsway account on {occurredAt}. You can no longer use it to sign in to this account. {safety} |
 
 Use these fixed sentences for the existing variants. They are not new fields or email triggers.
 
 | Passage | Existing field value | Sentence |
 |---|---|---|
-| `{passwordEvent}` | `change=changed` | Your Stock Research password was changed on {occurredAt}. |
-| `{passwordEvent}` | `change=reset` | Your Stock Research password was reset on {occurredAt}. |
-| `{passwordEvent}` | `change=added` | A password was added to your Stock Research account on {occurredAt}. |
-| `{verificationEvent}` | `state=turned_on` | Two-step verification was turned on for your Stock Research account on {occurredAt}. |
-| `{verificationEvent}` | `state=turned_off` | Two-step verification was turned off for your Stock Research account on {occurredAt}. |
-| `{verificationEvent}` | `state=authenticator_replaced` | A new authenticator was set up for your Stock Research account on {occurredAt}. Your previous authenticator and old recovery codes no longer work. |
+| `{passwordEvent}` | `change=changed` | Your Millsway password was changed on {occurredAt}. |
+| `{passwordEvent}` | `change=reset` | Your Millsway password was reset on {occurredAt}. |
+| `{passwordEvent}` | `change=added` | A password was added to your Millsway account on {occurredAt}. |
+| `{verificationEvent}` | `state=turned_on` | Two-step verification was turned on for your Millsway account on {occurredAt}. |
+| `{verificationEvent}` | `state=turned_off` | Two-step verification was turned off for your Millsway account on {occurredAt}. |
+| `{verificationEvent}` | `state=authenticator_replaced` | A new authenticator was set up for your Millsway account on {occurredAt}. Your previous authenticator and old recovery codes no longer work. |
 
-Keep the existing footer on all 14 messages: “Stock Research account email. You can't reply to this message.”
+Keep the existing footer on all 14 messages, with the new name: “Millsway account email. You can't reply to this message.”
 
 ### Errors and diagnostics
 
@@ -573,7 +612,7 @@ Use a first-party, schema-validated endpoint for optional diagnostics, not a thi
 |---|---|
 | `account.lastOwner` | You are the only Owner of {team}. Before you can leave, offer ownership to another member and wait for them to accept. |
 | `ownership.lastOwner` | You are the only Owner. Before you can step down or leave, offer ownership to another member and wait for them to accept. |
-| `account.deleteNote` | Continue in your browser to delete your account. You’ll need a recent sign-in and email confirmation. Each signed-in device will erase this account’s local copies and unshared drafts when it next connects. Work you shared stays with your teams, marked Former member. |
+| `account.deleteNote` | Continue in your browser to delete your Millsway account. You’ll need a recent sign-in and email confirmation. Deleting it also ends your sign-in to every other Millsway app that uses it. Each signed-in device will erase this account’s local copies and unshared drafts when it next connects. Work you shared stays with your teams, marked Former member. |
 | `leave.body` | You will lose access to {team} and its companies. Each device will remove this team’s local copies and unshared drafts when it next connects. To return, an Owner must invite you again. |
 | `signOut.body` | Signing out ends your session on this device for every team. Your local copies and unshared drafts on this device will be erased. To return, sign in again as a new device. |
 | `member.removeBody` | {member} will lose access to {team} and its companies. Their devices will remove this team’s local copies and unshared drafts when they next connect. Research they already shared stays with the team. |
@@ -676,4 +715,4 @@ Official sources reviewed 31 December 2026. The major versions below are the sel
 
 The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and availability monitoring. Report measured availability after deployment. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
 
-The user approved this design for 00, including build amendments 1–7, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
+The user approved this design for 00, including build amendments 1–8, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
