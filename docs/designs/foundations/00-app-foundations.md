@@ -8,6 +8,8 @@
 
 **Build amendment 3 · Approved.** [Section 4](#common-password-list) identifies the service's common-password list and matching rule. [Section 10](#10-technology-and-license-references) records the source and license.
 
+**Build amendment 4 · Approved · 1 January 2027.** [Section 4](#device-sessions) covers signing in again on the same installation, [section 6](#6-synchronization-offline-access-and-recovery) covers other devices after account deletion, and [section 7](#account-email-wording) records the reviewed wording of all 14 account emails.
+
 [Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
 
 **The central promise:** a researcher always knows which team and company they are viewing, whether their work is private or shared, and how to recover it. Opening a second window, losing connectivity or installing an update must not change any of those answers silently.
@@ -230,7 +232,11 @@ Serve pages over HTTPS with secure, HttpOnly session cookies, no caching or thir
 
 **Flow.** Use ASP.NET Core Identity for accounts, password hashing, verification and recovery, with OpenIddict as the service's authorization server. The native public client opens the system browser with authorization code and PKCE (S256), one-use state, nonce and a bound loopback redirect on an ephemeral port. Use a literal loopback address, validate the callback, close the listener on completion/cancel/timeout. Only the code returns to the client. Exchange it in C++; do not log URL queries. No desktop client secret. Access tokens last 10 minutes; rotate revocable refresh tokens at use, bound to the account/device session. Store tokens only in the OS credential store, never in React or the research database. Check live session state even for unexpired tokens.
 
-**Device sessions.** Refresh sign-in expires after 30 days unused or 90 days total, whichever comes first. Require browser sign-in again and keep local drafts. Account deletion, authenticator changes and password changes require **fresh verification**: the user must have signed in within the last 10 minutes.
+### Device sessions
+
+Refresh sign-in expires after 30 days unused or 90 days total, whichever comes first. Require browser sign-in again and keep local drafts. Account deletion, authenticator changes and password changes require **fresh verification**: the user must have signed in within the last 10 minutes.
+
+**Signing in again.** When the same account completes a new sign-in on the same app installation, end that installation's previous device session and revoke its refresh tokens. **My devices** immediately shows a single entry for that installation. Other installations remain signed in. After a sign-out, returning still requires a full sign-in as a new device. See [account deletion on other devices](#6-synchronization-offline-access-and-recovery) and [account email wording](#account-email-wording).
 
 ### Common-password list
 
@@ -316,6 +322,8 @@ No feature may write research directly to a table or external store outside this
 
 **Revocation before replay.** On reconnect reconcile all locally known memberships and device state, not just the foreground team. On full removal close affected windows, cancel work, invalidate subsequent replies, destroy the scoped credential and remove database, sidecars, files, previews and unshared drafts. For company revocation purge that company's rows, draft history, indexes, cached references and files, including migration copies; compact into a fresh encrypted database and retire the old key. Interruptions leave a durable purge marker that prevents reopening until cleanup finishes. A downgrade to Viewer blocks sharing, without treating it as total revocation. Never purge on a timeout. A disconnected computer cannot discover removal before contact; lease expiry bounds access.
 
+**Deleted account on other devices.** When another signed-in device next contacts the service and learns that the account was deleted, apply the remote sign-out procedure above before replaying changes. Wipe that account's local data across all its teams, including unshared drafts. Leave other accounts untouched. A sign-in prompt that leaves the encrypted data in place is not sufficient. Ordinary session or offline expiry still keeps drafts.
+
 **Service deployment and backups.** One logical service per deployment. Package stateless API and worker as independently runnable processes. Use a TLS entry point, at least two healthy API replicas in separate failure domains for production, a PostgreSQL primary with failover standby, encrypted private object storage, a managed or self-operated secret store and an account-mail adapter. Run jobs from a transactional outbox with deduplication; never send research to mail. No vendor dependency in domain code. A local deployment uses the same contracts, fake identity/connector fixtures and a captured mail sink; no real vendor credentials.
 
 Encrypt connections, database volumes, objects, backup sets and service secrets. Use separate service identities and key access for production and recovery. Provider/AI keys are provisioned directly into the deployment vault by a trusted operator or authorized server-to-server integration. Owner settings bind, rotate or retire opaque references and show state only; never type or retrieve raw keys in a desktop form. Audit safe reference versions, not secrets. No key material in backup exports.
@@ -347,6 +355,49 @@ The ranges above are the validation rules for both the 00 settings form and the 
 **Notices.** Store in-app events with audience, source ID, safe label, creation time and per-member read status. Recheck grants at listing and activation. Deduplicate by event and member. Feed the same permitted events to 19's Since your last visit; first visit is empty. No external push or research email. Only invitation, sign-in, security/account change and password-reset templates can reach the mail worker. Templates accept typed account fields, not arbitrary text, notes, company labels or attachments. Send retention warnings in-app.
 
 **Security emails.** Send an email when a password is changed or reset, two-step verification is turned on or off, recovery codes are regenerated, a recovery code is used, a new device signs in, a work account is linked or unlinked, or an account is deleted. For an email address change, notify both the old and new addresses. Show team membership and company grant changes in the app only; do not email them.
+
+### Account email wording
+
+Reviewed against the [14 templates](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/7a939832496114d298db647444985a11b070321d/service/domain/Mail/MailTemplates.cs) and [field catalog](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/7a939832496114d298db647444985a11b070321d/service/domain/Mail/MailCatalog.cs) at `7a93983`. The copy below replaces the wording there, not the events or recipients. Use plain text. Braces mark existing account fields or the fixed passages defined below. Keep names and labels on one line. Use the service's actual UTC times, for example `1 January 2027 at 09:00 UTC`. Never include research, attachments, passwords, authenticator secrets, recovery codes, session tokens or keys.
+
+**Requests and invitations.** Put `{link}` on its own line. It is the only action link. Use the expiry set at issue, not a new interval from delivery. For the four account requests, replace `{expiry}` with “Only the latest link for this request works. You can use it once, before {expiresAt}.” A resent invitation replaces the old one; cancellation invalidates it.
+
+| Template and lifetime | Subject | Body |
+|---|---|---|
+| `invitation` · 7 days | You have been invited to a team on Stock Research | {inviterName} invited you to join the team "{teamName}" on Stock Research. Open the link and sign in with this email address to review the invitation. {link} You only join if you select "Join team". The invitation expires on {expiresAt}. If you weren't expecting it, ignore this email. |
+| `verify_email` · 24 hours | Verify your email address for Stock Research | Hello {displayName}, please confirm your email address for Stock Research. Open the link and select "Verify email address". {link} {expiry} If you didn't request verification, ignore this email. |
+| `reset_password` · 1 hour | Reset your Stock Research password | We received a request to reset your Stock Research password. Open the link to choose a new password. {link} {expiry} If you didn't request a reset, ignore this email. The request alone doesn't change your password. |
+| `change_email_confirm` · 1 hour | Confirm your new email address for Stock Research | To use this address for your Stock Research account, open the link and select "Change email address". {link} {expiry} If you didn't request this change, don't open the link. |
+| `delete_account_confirm` · 1 hour | Confirm deletion of your Stock Research account | To delete your Stock Research account, open the link, sign in again if asked and select "Delete my account". Opening the link alone won't delete your account. {link} {expiry} After deletion, other signed-in devices will erase this account's local data, including unshared drafts, when they next connect to Stock Research. If you didn't request this, don't open the link. |
+
+**Security notices.** These report completed events and contain no links. Replace `{safety}` with “If this wasn't you, open Stock Research directly. In My devices, sign out any device you don't recognize. If you use a Stock Research password, reset it from the sign-in page. If you belong to a team, tell a team Owner.” Send `email_changed` to both addresses without printing either address in the body.
+
+| Template | Subject | Body |
+|---|---|---|
+| `email_changed` | Your Stock Research email address was changed | The email address for your Stock Research account changed on {occurredAt}. We sent this notice to both the old and new addresses. {safety} |
+| `account_deleted` | Your Stock Research account was deleted | Your Stock Research account was deleted on {occurredAt}. Your sign-in and contact details were removed. Work you shared stays with your teams under the name recorded at each save, marked Former member. Other signed-in devices will erase this account's local data, including unshared drafts, when they next connect to Stock Research. |
+| `password_changed` | Stock Research password update | {passwordEvent} {safety} |
+| `two_step_changed` | Two-step verification changed on your Stock Research account | {verificationEvent} {safety} |
+| `recovery_codes_regenerated` | New recovery codes for your Stock Research account | New recovery codes were created for your Stock Research account on {occurredAt}. Your old codes no longer work. {safety} |
+| `recovery_code_used` | A recovery code was used on your Stock Research account | A recovery code was used for your Stock Research account on {occurredAt}. Unused codes at that time: {remaining}. To finish signing in with a recovery code, you need to set up your authenticator again. {safety} |
+| `new_device` | New sign-in to your Stock Research account | Someone signed in to your Stock Research account on {occurredAt}. Device: {deviceName} ({platform}). {safety} |
+| `work_account_linked` | A work account was linked to your Stock Research account | A {provider} work account was linked to your Stock Research account on {occurredAt}. You can use it to sign in where your team allows it. {safety} |
+| `work_account_unlinked` | A work account was unlinked from your Stock Research account | A {provider} work account was unlinked from your Stock Research account on {occurredAt}. You can no longer use it to sign in to this account. {safety} |
+
+Use these fixed sentences for the existing variants. They are not new fields or email triggers.
+
+| Passage | Existing field value | Sentence |
+|---|---|---|
+| `{passwordEvent}` | `change=changed` | Your Stock Research password was changed on {occurredAt}. |
+| `{passwordEvent}` | `change=reset` | Your Stock Research password was reset on {occurredAt}. |
+| `{passwordEvent}` | `change=added` | A password was added to your Stock Research account on {occurredAt}. |
+| `{verificationEvent}` | `state=turned_on` | Two-step verification was turned on for your Stock Research account on {occurredAt}. |
+| `{verificationEvent}` | `state=turned_off` | Two-step verification was turned off for your Stock Research account on {occurredAt}. |
+| `{verificationEvent}` | `state=authenticator_replaced` | A new authenticator was set up for your Stock Research account on {occurredAt}. Your previous authenticator and old recovery codes no longer work. |
+
+Keep the existing footer on all 14 messages: “Stock Research account email. You can't reply to this message.”
+
+### Errors and diagnostics
 
 **Error language.** Every error includes event, work status and actionable next step. A support ID may follow, never replace the message. Use an inline error for a field, a persistent banner for lost access/connectivity, and a blocking dialog only for a required decision.
 
@@ -413,13 +464,13 @@ Every row is a planned verification, not a claim that software exists. Capture p
 | Z5 | Open two companies on different monitors, change topic and resize, restart, then disconnect one display. | Correct team, bounds and topics return; missing display does not strand a window. |
 | Z6 | Create team, accept immediately, cancel/resend, try old invitation and try at seven days. | Creator is first Owner; only a valid invitation joins once and creates no grant. |
 | Z7 | Switch A to B with two windows and a draft; cancel, then confirm, then remove A remotely. | One prompt, no mixed content, correct restored titles, no draft sharing; only A is purged. |
-| Z8 | Test password and each allowed/disabled work method under optional, Owner-only and everyone policies; change policy. | Only permitted methods enter the team and the appropriate second step applies. |
-| Z9 | Attempt last-Owner deletion, transfer, then delete; inspect authentication, contacts and prior versions. | Last Owner protected; sign-in removed and former-member attribution preserved. |
+| Z8 | Test password and each allowed/disabled work method under optional, Owner-only and everyone policies; change policy. Sign in again on one installation with another still signed in. | Only permitted methods enter the team and the appropriate second step applies. One entry for the installation; its old session and refresh tokens no longer work. The other installation stays signed in. |
+| Z9 | Attempt last-Owner deletion, transfer, then delete with another signed-in device offline. Reconnect it and inspect authentication, contacts, local data and prior versions. | Last Owner protected; sign-in removed and former-member attribution preserved. At next contact the other device purges the deleted account's data and drafts across teams, not another account's data. |
 | Z10 | Request unauthorized company data directly and via links, objects, changes and export; revoke during sync. | No object, name, count or queued payload disclosed; writes refused and local scope purged. |
 | Z11 | Run the save contract for every registered type, including no-op, lost acknowledgement, concurrent edits, restore and frozen create. | Exactly one attributed version per accepted change, correct field history, no duplicates or immutable edits. |
 | Z12 | Trace synthetic connector invocations and inspect local storage, messages, logs and bundles using test markers. | All provider/AI calls originate on the service; no credential reaches the desktop. |
 | Z13 | Compare the registry and rendered limits; edit, reset and race a change; repeat as non-Owner. | Complete default/current/unit/feature/change metadata, audited atomic changes, no unauthorized edits. |
-| Z14 | Capture all outbound mail for account events, mentions, research, retention and flag changes. | Only permitted account templates, no research; other notices remain in-app. |
+| Z14 | Capture all 14 templates and their wording variants, plus attempted mail for membership, grants, mentions, research, retention and flag changes. | Subjects, bodies, recipients and link expiries match sections 4 and 7. No research or secrets; other notices remain in-app. |
 | Z15 | Exercise each error category including disk full, conflicting save, expiry and lost response. | Every message describes event, actual work state and a usable next action. |
 | Z16 | Force quit mid-typing, paste, undo and during save; restart offline and online, then expire and revoke access. | Recover committed unsaved input under correct identity, no automatic share; expiry retains, revocation removes. |
 | Z17 | Seed all excluded data classes into synthetic workflows, failures and filenames; inspect rotated logs, preview, bundle and reports. | No excluded values, raw dumps or unapproved fields anywhere. |
@@ -456,4 +507,4 @@ Official sources reviewed 31 December 2026. The major versions below are the sel
 
 The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and availability monitoring. Report measured availability after deployment. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
 
-The user approved this design for 00, including build amendments 1, 2 and 3, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
+The user approved this design for 00, including build amendments 1–4, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
