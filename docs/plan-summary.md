@@ -1,4 +1,4 @@
-# Plan summary
+# MillsWay Analyst: plan summary
 
 [Project overview](../README.md) · [Feature roadmap](README.md) · [Product decisions](decisions.md)
 
