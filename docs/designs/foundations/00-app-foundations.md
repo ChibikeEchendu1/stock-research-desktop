@@ -1,16 +1,16 @@
 # 00 | App foundations
 
-**In review · Design only · 31 December 2026**
+**Approved · App foundations only · 31 December 2026**
 
 [Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
 
 **The central promise:** a researcher always knows which team and company they are viewing, whether their work is private or shared, and how to recover it. Opening a second window, losing connectivity or installing an update must not change any of those answers silently.
 
-This is a design for review, not approval to implement. [01](../../features/workspace/01-company-workspace.md), [01A](../../features/workspace/01a-team-collaboration.md), [02](../../features/workspace/02-guided-research-and-progress.md), [03](../../features/workspace/03-sources-and-evidence.md), [03A](../../features/workspace/03a-financial-data-providers.md), [03B](../../features/workspace/03b-ai-research-chat.md), [04](../../features/workspace/04-data-protection-and-recovery.md), [19](../../features/reviewing/19-research-dashboard-and-chart-notes.md) and [20](../../features/reviewing/20-research-reports.md) supply constraints, not additional build scope.
+Approval covers feature 00 only. [01](../../features/workspace/01-company-workspace.md), [01A](../../features/workspace/01a-team-collaboration.md), [02](../../features/workspace/02-guided-research-and-progress.md), [03](../../features/workspace/03-sources-and-evidence.md), [03A](../../features/workspace/03a-financial-data-providers.md), [03B](../../features/workspace/03b-ai-research-chat.md), [04](../../features/workspace/04-data-protection-and-recovery.md), [19](../../features/reviewing/19-research-dashboard-and-chart-notes.md) and [20](../../features/reviewing/20-research-reports.md) supply constraints, not additional build scope.
 
 ## 1. Decisions and boundaries
 
-| Area | Direction selected for this draft | Consequence |
+| Area | Approved foundations direction | Consequence |
 |---|---|---|
 | Desktop | Shared C++ core, React and TypeScript; WebView2 on Windows, WKWebView on Mac | Two thin native hosts, one UI and command contract. Test both engines; do not embed a second browser or require Qt. |
 | Local state | SQLCipher Community Edition; device-bound keys in the OS credential store | No plaintext research cache, renderer database or provider secrets. |
@@ -20,7 +20,7 @@ This is a design for review, not approval to implement. [01](../../features/work
 | Experience | Balanced workspace, restrained blue, readable notes, compact financial tables | Both appearances, keyboard-first operation, one right-hand panel, no trading controls or recommendations. |
 | Switching and verification | Confirm once, close old team windows and restore destination windows. Authenticator app plus single-use recovery codes when a second step is needed. | No mixed-team desktop; no duplicate second step with confirmed work-account MFA. |
 
-**Proposed for review:** the concrete layouts, protocols, timing budgets, identity components, sync strategy, diagnostic collector, export adapters and test fixtures below. Approval is of the whole design, not implied by the choices above.
+**Foundations design:** the layouts, protocols, timing budgets, identity components, sync strategy, diagnostic collector, export adapters and test fixtures below define the shared infrastructure. Examples of later features do not approve their designs.
 
 **Foundations owns** the runtime, install/update path, accounts and team lifecycle, session policy, windows, navigation and panel slots, component rules, durable drafts, versioning and synchronization services, settings registry, notices, operational controls and test harnesses. A registered feature declares its route, permissions, record schema and version, translations, optional commands, limits, panels and fixtures. Registration never grants access. A missing feature is absent from menus and search; a stale saved route falls back to the library with an explanation. Use a test-only sample record, chart and panel to exercise the contracts until the owning features are approved.
 
@@ -370,4 +370,4 @@ Official sources reviewed 31 December 2026. Major lines below are proposed compa
 
 The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and measured availability. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
 
-Before approval, review the screen studies, proposed interaction and settings rules, service and update policies, and reference performance fixture. Any new product requirement goes back to the specification owner. Only explicit user approval of this design can open the 00 build gate.
+The user approved the design for 00 against the specification linked above. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
