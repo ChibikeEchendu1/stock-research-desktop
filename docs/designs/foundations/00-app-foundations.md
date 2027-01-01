@@ -6,6 +6,8 @@
 
 **Build amendment 2 · Approved.** The ten identity and team decisions and three assumptions for 00 are recorded in [build steps 2 and 3](#12-build-order-and-environments), [account and device screens](#22-screen-and-interaction-map), [identity and access](#4-identity-and-access) and [notices and security emails](#7-settings-notices-and-support).
 
+**Build amendment 3 · Approved.** [Section 4](#common-password-list) identifies the service's common-password list and matching rule. [Section 10](#10-technology-and-license-references) records the source and license.
+
 [Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
 
 **The central promise:** a researcher always knows which team and company they are viewing, whether their work is private or shared, and how to recover it. Opening a second window, losing connectivity or installing an update must not change any of those answers silently.
@@ -230,7 +232,15 @@ Serve pages over HTTPS with secure, HttpOnly session cookies, no caching or thir
 
 **Device sessions.** Refresh sign-in expires after 30 days unused or 90 days total, whichever comes first. Require browser sign-in again and keep local drafts. Account deletion, authenticator changes and password changes require **fresh verification**: the user must have signed in within the last 10 minutes.
 
-**Passwords and attempts.** Passwords must be 12–128 characters, with no composition rules. Reject passwords on the bundled common-password list or containing the account's email address.
+### Common-password list
+
+Passwords must be 12–128 characters, with no composition rules. Reject passwords on the bundled common-password list or containing the account's email address.
+
+Bundle the SecLists file `Passwords/Common-Credentials/Pwdb_top-1000000.txt` with the service after filtering it to entries of 12–128 characters. Shorter entries already fail the minimum length. Ignore case when comparing a password with the list: reject `Password1234` just like `password1234`.
+
+Filtering the [reviewed source](#10-technology-and-license-references) by character count, not byte count, yields 31,116 entries (442,740 bytes, roughly 0.5 MB).
+
+### Attempt and email limits
 
 | Action | Limit |
 |---|---|
@@ -241,7 +251,7 @@ Serve pages over HTTPS with secure, HttpOnly session cookies, no caching or thir
 
 Defer general per-member and per-team API limits to step 4. Bring the values forward for discussion then.
 
-**Verification and team entry.**
+### Verification and team entry
 
 1. Every account, including a work account, must verify its email through the app's own link before team use. Verification links last 24 hours. Password reset, contact change and account deletion each require an email confirmation link valid for 1 hour. All these links are single-use; a newer link invalidates the older one. Return the same request acknowledgement regardless of account existence. Do not use email alone to waive a required second step.
 2. Apply the team's sign-in method and two-step rules on team entry. Allow Microsoft organizational accounts and Google Workspace for that team only if enabled by the team. The service owns provider callbacks, validates the issuer, audience, signature, expiry, nonce and organization claim, and links by immutable issuer and subject after authenticated confirmation, never by matching email alone. Reject consumer accounts. Sign-in does not imply membership or a grant.
@@ -430,6 +440,7 @@ Official sources reviewed 31 December 2026. The major versions below are the sel
 
 | Choice | Evidence and obligation |
 |---|---|
+| Common-password list | SecLists [Pwdb_top-1000000.txt](https://github.com/danielmiessler/SecLists/blob/f79c915b715cd42f08358999605e04fa0874dfe3/Passwords/Common-Credentials/Pwdb_top-1000000.txt) · [MIT license](https://github.com/danielmiessler/SecLists/blob/f79c915b715cd42f08358999605e04fa0874dfe3/LICENSE). Include the full MIT notice, including the copyright notice, in the service's third-party notices with the filtered file. |
 | Build environment | [CMake license](https://cmake.org/licensing/) (BSD 3-Clause), [.NET SDK license](https://github.com/dotnet/sdk/blob/main/LICENSE.TXT) (MIT) and the PostgreSQL terms below. Use [standard GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories) for this public repository; verify labels and image capabilities before use. No paid runners. |
 | Browser pages | ASP.NET Core 10 [Razor Pages](https://learn.microsoft.com/en-us/aspnet/core/razor-pages/?view=aspnetcore-10.0), [Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-10.0) and [form protection](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0), under the ASP.NET Core license below. |
 | Windows host | Microsoft [Evergreen deployment](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution), [local content](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/working-with-local-content), [private profiles](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions), [message security](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security) and [Credential Manager](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew). Use the installed runtime; review Microsoft SDK/loader redistribution terms for the chosen SDK. |
@@ -445,4 +456,4 @@ Official sources reviewed 31 December 2026. The major versions below are the sel
 
 The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and availability monitoring. Report measured availability after deployment. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
 
-The user approved this design for 00, including build amendments 1 and 2, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
+The user approved this design for 00, including build amendments 1, 2 and 3, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
