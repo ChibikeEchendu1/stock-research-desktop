@@ -14,6 +14,8 @@
 
 **Build amendment 6 · Approved · 1 January 2027.** [Step 4: shared changes](#step-4-shared-changes) records the four decisions and five build assumptions for 00 only.
 
+**Build amendment 7 · Approved · 1 January 2027.** [Step 3 screen text](#step-3-screen-text) records the reviewed wording, including the Feature column and the two approved rules for work status and removal messages.
+
 [Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
 
 **The central promise:** a researcher always knows which team and company they are viewing, whether their work is private or shared, and how to recover it. Opening a second window, losing connectivity or installing an update must not change any of those answers silently.
@@ -499,6 +501,87 @@ Keep the existing footer on all 14 messages: “Stock Research account email. Yo
 
 Use a first-party, schema-validated endpoint for optional diagnostics, not a third-party crash service. Off by default and off on unknown consent. An unclean-exit marker can generate a coarse crash event next launch, never a dump. Show the field list and sample before consent. Check consent at collection and dispatch; on opt-out stop collection, cancel unsent uploads and clear the optional queue. Reject unrecognized fields. Store accepted events separately, without cross-team identifiers, for at most 30 days from service receipt. Expire them by that deadline and exclude them from team backups. Do not rely on opt-in telemetry to measure uptime.
 
+### Step 3 screen text
+
+**Amendment 7 · Approved.** Review baseline: [English screen strings](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/bd1b2ffdbe8fbbe9f0f54d5b4e8ead2ddc27fbff/desktop/ui/src/strings/en.ts) and [Team limits table](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/bd1b2ffdbe8fbbe9f0f54d5b4e8ead2ddc27fbff/desktop/ui/src/screens/settings/Limits.tsx#L96) at `bd1b2ffdbe8fbbe9f0f54d5b4e8ead2ddc27fbff`. For step 3 wording not already specified in this design, keep the English text at that revision except as listed below. This review excludes account emails, team-limit edit dialogs and later additions, including step 4 notices. It does not change the operations behind the messages.
+
+**Feature column.** Show the [roadmap names](../../README.md) for **every** feature in each [limit definition](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/bd1b2ffdbe8fbbe9f0f54d5b4e8ead2ddc27fbff/contracts/settings/team-limits.json), in order. Keep the codes in the registry, not in the displayed text. Each ID still has its own row.
+
+| Stable ID | Feature |
+|---|---|
+| `offline_access` | Data protection and recovery |
+| `ai_conversation_lifetime` | AI research chat, Data protection and recovery |
+| `implied_vs_reported_revenue` | Unit economics and customers |
+| `largest_holder`, `top_ten_holders` | Ownership and workforce |
+| `price_freshness` | Stock details and peer comparison |
+| `receivables_growth_gap`, `inventory_growth_gap`, `bookings_growth_gap`, `adjusted_eps_gap` | Financial history and red flags |
+| `terminal_value_share` | Discounted cash flow and sensitivity |
+| `valuation_methods_spread` | Valuation comparison |
+
+**Two rules for error messages.**
+
+1. Use at most one work-status sentence per message, and only one that fits the action. Count a status already in the main text, even if a `work.*` string says it differently. For example, an unconfirmed settings change is not a research draft. For a lost research save acknowledgement, use the draft-specific example above when the draft is protected.
+2. Say local data **was removed** only after removal finishes. While it is still being removed, including when cleanup must resume at the next start, use the pending wording. This also applies to `work.removed` and the removal example above. Ordinary sign-in expiry keeps private drafts; it is not a sign-out.
+
+**Sign-out messages.** The service error and start screen use the same wording for a full sign-out. The table distinguishes pending from completed [section 6 cleanup](#6-synchronization-offline-access-and-recovery). The `work.removed` rows are status sentences, not additions to the complete messages.
+
+| Key | Cleanup | Reviewed text |
+|---|---|---|
+| `error.service.sessionEnded`, `outcome.session_ended` | Pending | This device was signed out of all your teams. The app will finish removing local copies and unshared drafts before you can reopen any of your teams on this device. Sign in again to continue. This device will appear as new in My devices. |
+| `error.service.sessionEnded`, `outcome.session_ended` | Complete | This device was signed out of all your teams. Local copies and unshared drafts for your teams were removed from this device. Sign in again to continue. This device will appear as new in My devices. |
+| `error.service.deviceSignedOut` | Pending | An Owner signed this device out of this team only. The app will finish removing this team's local copies and unshared drafts before you can reopen the team here. To return, sign in again as a new device. |
+| `error.service.deviceSignedOut` | Complete | An Owner signed this device out of this team only. Local copies and unshared drafts for this team were removed from this device. To return, sign in again as a new device. |
+| `work.removed` | Pending | The app is removing local copies and unshared drafts from this device. |
+| `work.removed` | Complete | Local copies and unshared drafts were removed from this device. |
+
+**Settings, search, drafts and recovery.** The personal settings note identifies the displayed copy, not a queued change. The existing test search announcement `search.openLater` stays “{name} can’t be opened from search yet.” The editor's protection status refers to the last acknowledged write, not the last keystroke.
+
+| Key | Reviewed text |
+|---|---|
+| `settings.timeZone` | Times are shown in this device's time zone ({zone}). |
+| `settings.personal.device` | Showing the personal settings saved on this device. |
+| `draft.failed` | Editing is paused. Your text up to {time} is protected on this device. |
+| `draft.failedNone` | Editing is paused. No changes to this record have been protected on this device yet. |
+| `draft.goToWriter` | Go to the editing window |
+| `sample.hint` | Test build only. Your edits start as a private draft on this device. |
+| `recovery.notice.one` | You have 1 private draft on this device. Choose what to do with it. |
+| `recovery.notice.other` | You have {count} private drafts on this device. Choose what to do with them. |
+| `recovery.localEdit` | Last edited on this device |
+| `recovery.discardBody` | This will erase the private draft from this device. You can’t undo this. The team version won’t change. |
+| `recovery.kept` | {title} stays a private draft on this device. |
+
+**Errors and work status.** Use the existing required-update example above for `error.service.updateRequired`.
+
+| Key | Reviewed text |
+|---|---|
+| `error.service.outcomeUnknown` | The team service didn’t confirm your change. Check whether it took effect before trying again. |
+| `work.pending_confirmation` | We couldn’t confirm whether your change took effect. |
+| `error.service.denied` | You don't have permission to do that. Nothing was changed. Ask an Owner if you need access. |
+| `error.service.lastOwner` | A team needs at least one Owner. Nothing was changed. Offer ownership to another member and wait for them to accept, then try again. |
+| `error.service.noOwnerCanSignIn` | That change would leave no Owner able to sign in to the team. Nothing was changed. Keep a sign-in method that at least one Owner can use. |
+| `error.service.changed` | Someone else changed this first. Your change wasn’t saved. Review the latest version before trying again. |
+| `error.category.cursor_expired` | This device's copy of team data needs a full refresh. |
+| `error.local.draftOutOfOrder` | The app skipped an edit that arrived out of order. Check the text in the editing window. |
+| `error.local.notWriter` | This window can’t edit the record. Your edit wasn’t saved. Go to the editing window to continue. |
+| `error.local.storageFull` | This device is out of space. Keep this window open, free up space, then try again. |
+| `error.local.storageFailed` | The app couldn’t save this change on this device. Try again. |
+| `error.local.unavailable` | The app couldn’t access storage on this device. Open Help for next steps. |
+
+**Account and team confirmations.**
+
+| Key | Reviewed text |
+|---|---|
+| `account.lastOwner` | You are the only Owner of {team}. Before you can leave, offer ownership to another member and wait for them to accept. |
+| `ownership.lastOwner` | You are the only Owner. Before you can step down or leave, offer ownership to another member and wait for them to accept. |
+| `account.deleteNote` | Continue in your browser to delete your account. You’ll need a recent sign-in and email confirmation. Each signed-in device will erase this account’s local copies and unshared drafts when it next connects. Work you shared stays with your teams, marked Former member. |
+| `leave.body` | You will lose access to {team} and its companies. Each device will remove this team’s local copies and unshared drafts when it next connects. To return, an Owner must invite you again. |
+| `signOut.body` | Signing out ends your session on this device for every team. Your local copies and unshared drafts on this device will be erased. To return, sign in again as a new device. |
+| `member.removeBody` | {member} will lose access to {team} and its companies. Their devices will remove this team’s local copies and unshared drafts when they next connect. Research they already shared stays with the team. |
+| `memberDevices.signOutBody` | {member} will lose access to {team} on {device} only. When that device next connects, it will remove this team’s local copies and unshared drafts. Other teams aren’t affected. To return, the member must sign in there again as a new device. |
+| `grants.removeBody` | {member} will lose access to {company}. Their devices will remove this company’s local copies and unshared drafts when they next connect. Research they already shared stays with the team. |
+| `ownership.stepDownBody` | You’ll stay a member with your current company access. You’ll no longer be able to restore earlier research versions or manage the team’s name, members, invitations, company access, ownership, sign-in rules or limits. |
+| `policy.conflict` | Someone else changed the sign-in rules. Your changes are still in the form and haven’t been saved. Compare them with the latest rules before saving again. |
+
 ## 8. Installation, update and export components
 
 | Platform | Packaging and support | Update path |
@@ -593,4 +676,4 @@ Official sources reviewed 31 December 2026. The major versions below are the sel
 
 The user selected portability rather than a hosting vendor or region. Before real deployment, document the operator, locations, costs, backup isolation, signing identities, email transport, credential provisioning and availability monitoring. Report measured availability after deployment. Do not present local mocks as production readiness. The global provider, AI/web services and first-release scope remain separate [product decisions](../../decisions.md#open-decisions).
 
-The user approved this design for 00, including build amendments 1–6, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
+The user approved this design for 00, including build amendments 1–7, against the specification linked above. Before building, the build chat rechecks the gate and needs the user's **go**. Each later feature must be scoped and its design approved separately, one at a time. Any new product requirement goes back to the specification owner.
