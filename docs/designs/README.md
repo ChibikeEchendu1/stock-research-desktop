@@ -4,7 +4,7 @@
 
 | ID | Design | Specification | Status | Spec commit |
 |---|---|---|---|---|
-| 00 | [App foundations](foundations/00-app-foundations.md) · [Build amendment](foundations/00-app-foundations.md#11-implementation-scope) · [Screen studies](foundations/00-app-foundations.html) | [App foundations](../features/foundations/00-app-foundations.md) | Approved | [535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/commit/535b6c4f8c918bed27b1f207e72ffe4b998be149) |
+| 00 | [App foundations](foundations/00-app-foundations.md) · [Amendment 1: build scope](foundations/00-app-foundations.md#11-implementation-scope) · [Amendment 2: identity and teams](foundations/00-app-foundations.md#4-identity-and-access) · [Screen studies](foundations/00-app-foundations.html) | [App foundations](../features/foundations/00-app-foundations.md) | Approved | [535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/commit/535b6c4f8c918bed27b1f207e72ffe4b998be149) |
 
 **Build gate:** The specification must be Approved in the roadmap and the matching design Approved here by the user. Draft means incomplete; In review means ready for discussion, not permission to build. An approved foundation does not approve any feature that uses it.
 
