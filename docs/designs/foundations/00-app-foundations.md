@@ -12,7 +12,7 @@
 
 **Build amendment 5 · Approved · 1 January 2027.** Step 3 decisions: [what step 3 leaves for later](#12-build-order-and-environments), the [service address](#32-service-boundary), the [SQLCipher crypto providers](#51-logical-records), [format overrides and team limits](#7-settings-notices-and-support), [log fields](#errors-and-diagnostics) and the [OpenSSL references](#10-technology-and-license-references). The user settled the AI conversation lifetime's one-month floor and maximum in the design chat.
 
-**Build amendment 6 · Approved · 1 January 2027.** Wording only. [Section 7](#interface-text) records the review of the step 3 screen texts and the Feature column of Team limits.
+**Build amendment 6 · Approved · 1 January 2027.** [Step 4: shared changes](#step-4-shared-changes) records the four decisions and five build assumptions for 00 only.
 
 [Design index](../README.md) · [Approved spec](../../features/foundations/00-app-foundations.md) · [Spec at 535b6c4f8c918bed27b1f207e72ffe4b998be149](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/535b6c4f8c918bed27b1f207e72ffe4b998be149/docs/features/foundations/00-app-foundations.md) · [Screen studies](00-app-foundations.html) (download and open locally)
 
@@ -79,6 +79,18 @@ This design covers feature 00 only. [01](../../features/workspace/01-company-wor
 **Implementation complete is not release approval.** Run host smoke tests where an interactive desktop is available. Windows Server CI is not Windows 11 desktop certification. Record unavailable interactive checks as **not yet verified**. Require supported-device installation, signing, real channels, screen readers, mixed displays, real work accounts and reference-machine evidence before claiming those passes. Repeat cross-feature checks as each feature registers.
 
 For **Z24**, measure startup, search, cached open and two-client visibility now with fixtures. Run the real company view when available, forecast with 15 and sensitivity with 17. Build and test the availability probe locally now; only an observed deployment month can establish 99.5%. Never mark the whole criterion passed from partial timings.
+
+#### Step 4: shared changes
+
+**Amendment 6 · Approved.** The decisions cover [offline lease trust](#step-4-lease-trust), [in-app notices](#step-4-notices), [files](#step-4-files) and [service-side connector controls](#step-4-connectors). The five build assumptions are:
+
+| Assumption | Scope in 00 |
+|---|---|
+| A1 | Register the sample record type on the service only in Development and Test. Include text, a number with a unit, a date and a small table so save review shows field changes, row changes, removed rows and units. |
+| A2 | Seed test companies and grants through fixtures. The company-creation API belongs to 01. |
+| A3 | Do not prune the change log in 00. Return `410` for a sync cursor only after a restore or when it comes from another deployment. |
+| A4 | Build the history service API and a test-only history view for the sample record. The production history screen belongs to 01A. |
+| A5 | Build save review, sync detail and the notices list from sections 2.2, 5.2 and 6, the conflict study and existing components. There are no separate screen studies for these views. The build chat drafts their text, including notice labels, for the design chat to review. |
 
 ## 2. The workspace
 
@@ -231,6 +243,15 @@ Return a stable error category, safe message key, work state and correlation ID.
 
 **Worked boundary case.** A private edit to record R in window A has base 4 and local sequence 12. The user confirms submission S. The service commits revision 5, but the reply is lost. While confirmation is pending, the user makes edit 13. After restart and access checks, the receipt for S confirms revision 5 through sequence 12. Edit 13 remains a private draft against 5. If another member has since saved 6, show 5, 6 and the draft together. A second confirmation uses a new submission ID against 6. A duplicate reply for S can neither create version 7 nor clear edit 13.
 
+#### Step 4 connectors
+
+Service only in 00. Register one synthetic test connector. Desktop connector screens wait for 03A and 03B.
+
+- An Owner-only API binds, rotates and retires vault references. Audit reference versions, never raw keys. Development and Test use a local file-backed vault with synthetic credentials.
+- Check entitlements, including expiry, at each call and again at retrieval.
+- Apply configurable rate limits in order: member, team, entitlement. Return `429` with a retry time. Use test values only in 00.
+- Use test markers to trace synthetic calls for Z12.
+
 ## 4. Identity and access
 
 **Browser pages.** The team service renders **ASP.NET Core 10 Razor Pages** (`.cshtml` and C# PageModels) using Identity and the same membership services as the API. Open them in the system browser, never the privileged WebView. React shows a waiting state, **Cancel** and **Retry**; the desktop never collects passwords, authenticator keys or recovery codes. Use a single column up to 480 logical px wide, section 2.3 tokens, a page heading, labelled fields, linked validation summary, one primary action and a cancel/back link. Support keyboard, screen readers and 200% text.
@@ -269,7 +290,7 @@ Filtering the [reviewed source](#10-technology-and-license-references) by charac
 | Verification, reset or contact-change emails | At most 3 per address per hour. |
 | Invitations | At most 50 per team per day. |
 
-Defer general per-member and per-team API limits to step 4. Bring the values forward for discussion then.
+Step 4 uses [configurable test values](#step-4-connectors) for rate limits. No production values are set in 00.
 
 ### Verification and team entry
 
@@ -302,7 +323,7 @@ All team-owned keys and foreign keys include team ID. Company data additionally 
 | Preferences and events | Personal settings and navigation per member/team, team setting definitions and versioned values, separate settings audit, notices with audience and seen markers. Comments and access events have their own identities and timestamps. |
 | Restricted data | File metadata, opaque object ID, ownership and retention references, provider entitlements and expiry, key vault references, backup manifest and deletion ledger. Do not put prohibited provider fields into durable revisions. |
 
-**Local data.** Use a SQLCipher database per deployment/account/team/device. Keep the permitted library index, opened content, draft journal, receipts awaiting confirmation, sync cursor and access generation, view state, file chunks and expiry metadata scoped by member and company. Separate disposable cache tables from private drafts; cache eviction never removes drafts. Use an opaque directory name and a distinct random key per database held as a non-roaming OS credential (Windows Credential Manager or macOS Keychain). Keep bootstrap identity metadata minimal and protected. Disable plaintext temp files and web storage; keep cached files encrypted, use protected temporary copies only on explicit open and clean them on close/restart. Exclude private caches from app-managed backup and roaming.
+**Local data.** Use a SQLCipher database per deployment/account/team/device. Keep the permitted library index, opened content, draft journal, receipts awaiting confirmation, sync cursor and access generation, view state, file chunks and expiry metadata scoped by member and company. Separate disposable cache tables from private drafts; cache eviction never removes drafts. Use an opaque directory name and a distinct random key per database held as a non-roaming OS credential (Windows Credential Manager or macOS Keychain). Keep bootstrap identity metadata minimal and protected. Disable web storage and plaintext temporary files except for the [explicit viewer handoff](#step-4-files). Exclude private caches from app-managed backup and roaming.
 
 **SQLCipher crypto provider.** On macOS, build SQLCipher with Apple's CommonCrypto, which is part of the system and adds no dependency. On Windows, use OpenSSL 3 LTS, currently the 3.5 series, built in CI from pinned source for both x64 and ARM64. Include the OpenSSL license in the app's third-party notices. Section 10 lists the sources.
 
@@ -313,12 +334,22 @@ Show **Protecting changes** while pending, **Private draft · On this device** o
 ### 5.2 One write path for every feature
 
 1. **Review.** Capture an immutable copy of the draft through sequence N. Display the original and draft changes, including removed rows, with units and evidence. Explicit **Save to team** or **Share** generates one submission ID, recorded locally before dispatch. A keystroke is not a team save.
-2. **Check.** In one service transaction recheck current session, membership, grant, action, storage entitlement, record schema and required reason. Serialize permission changes against the affected write. Look up the receipt before comparing the head. Identical retries return the same outcome; reject reuse for different content.
+2. **Check.** In one service transaction recheck current session, membership, grant, action, storage entitlement ([per-file cap only in 00](#step-4-files)), record schema and required reason. Serialize permission changes against the affected write. Look up the receipt before comparing the head. Identical retries return the same outcome; reject reuse for different content.
 3. **Compare.** Lock the head. Creation uses base 0; an existing record requires exact current revision. On mismatch return the latest permitted revision for three-way comparison. Even disjoint stale changes require explicit reconciliation. An unchanged submission produces a receipt but no revision. A frozen record rejects edits and restores in place.
 4. **Commit.** Store one new revision (first is 1), changes, field attribution, new head, receipt and sync event atomically. Service time is UTC; version order is authoritative. Last changed by on untouched fields does not change. A restore is a new attributed save of the selected content against the current head, with a required reason. An amendment to an immutable filing or report creates a linked new record, not an overwrite.
 5. **Confirm.** Show **Shared · vN** only on a matching receipt. Clear only covered draft changes; if the researcher continued typing, retain and rebase that local tail for review. On a lost reply display **Confirmation pending**, resolve the same ID, and never invent a new save. If definitively absent, allow explicit retry using the original ID and payload; if uncertain keep pending. Keep receipt identity at least as long as the associated record can be resubmitted. Never recover deleted content from a receipt.
 
 No feature may write research directly to a table or external store outside this mechanism. Frozen published reports, snapshots and imported filings use the same creation path once. Field history, status versions, comments, private conversations, personal positions, grants and settings have distinct event types; only research changes advance their corresponding research head.
+
+#### Step 4 files
+
+Exercise file access through the test-only sample record. The production file screen belongs to 03.
+
+- Upload at share time and tie each upload to the submission. Delete unreferenced uploads after 24 hours.
+- Allow only PDF, PNG, JPEG, CSV, TXT, DOCX, XLSX and PPTX in 00. Feature 03 can extend the list.
+- Enforce the 100 MB per-file cap. There are no plans in 00, so no team quota applies yet and storage usage stays hidden. This does not change the plan quota in 04.
+- **Tradeoff explicitly accepted by the user:** cache files in an encrypted sidecar per team database. Opening a file in the default viewer requires a temporary readable copy outside the encrypted store. Put it in an app-owned temporary folder. It can remain readable after the viewer closes. Delete it at the next app launch and on any purge.
+- The service uses an encrypted local filesystem adapter in Development and Test. The production object store comes at deployment.
 
 ## 6. Synchronization, offline access and recovery
 
@@ -333,6 +364,10 @@ No feature may write research directly to a table or external store outside this
 | Update required | No team session, refresh, sync or uploads below the floor. Show release notes and **Update**. Use only previously allowed offline access until expiry. | Verified compatible restart, then session and grant checks. |
 
 **Cursor correctness.** In each mutation transaction increment a locked per-team counter in commit order, append ordered changes and commit together. Do not use timestamps or uncommitted sequence allocation as the cursor. First sync takes a consistent snapshot and boundary, installs the granted company index and opened projections, then fetches later changes. Bind opaque cursors to team/member, access generation and snapshot boundary. Scan up to 200 changes per page; advance past filtered rows without leaking their identities or counts. A grant expansion fetches a fresh authorized baseline. On loss, purge first; never send an old unauthorized delta. An expired or incompatible cursor refreshes projections from a new snapshot, **not** a reset of local drafts. Reapply pending receipt lookups and compare drafts after the final page, before enabling Share. Preserve working state across interrupted pages and repeat idempotently.
+
+### Step 4 lease trust
+
+Use ECDSA P-256, as for the version policy, with key IDs for rotation. The service keeps the signing key in its key storage. Compile the deployment's lease public keys into each desktop build per release channel. Development and test builds accept a test-key override; release builds ignore it. Until deployment the release key set is empty, so release builds cannot validate a lease and do not allow offline access.
 
 **Offline lease.** Issue the device/member/team a signed policy with authorized scopes, server time, absolute expiry and policy generation; verify with the installed trust key. Default 7 days, configurable 1–30; never extend on local use, failed check or mere update. Compare trusted elapsed time including sleep, persisted last observed time and wall clock. On clock rollback or unverifiable lease fail closed until online. Check on launch, wake, entry, edit and at the expiry timer. Show full days rounded up and exact time in details, hours in the final day, then Locked. Keep **last successful sync** distinct from **access last validated**. Apply a changed limit on next contact.
 
@@ -392,6 +427,15 @@ Percentages, percentage points and the multiplier accept up to 2 decimal places.
 | `adjusted_eps_gap` | Adjusted vs reported EPS gap | For each year, the app subtracts reported earnings per share (EPS) from adjusted EPS and divides the difference by the absolute value of reported EPS. It flags the latest fiscal year if this gap widens by more than this many percentage points from the prior year. | [14](../../features/financial/14-financial-history-and-red-flags.md#red-flags) |
 | `terminal_value_share` | Terminal value share | Warns when the discounted terminal value accounts for more than this percentage of enterprise value. The warning never blocks work. | [17](../../features/financial/17-discounted-cash-flow-and-sensitivity.md#valuation) |
 | `valuation_methods_spread` | Valuation methods spread | Shows “Methods disagree widely” and names both methods when the highest middle result among available methods exceeds the lowest middle result multiplied by this value. The warning never blocks work. | [18](../../features/financial/18-valuation-comparison.md#range-chart-and-table) |
+
+### Step 4 notices
+
+| Recipient | In-app events in 00 |
+|---|---|
+| Affected member | Company access granted, changed between Viewer and Editor, or removed; ownership offered to that member; that member's team role changed. |
+| Owners | An ownership offer was accepted or declined; a member joined or left the team; a team limit changed. |
+
+The bell offers **All** and **Unread** filters and **Mark all read**. Each link opens the related Settings screen. Links to research records come with later features. Keep notices for 90 days. Personal notification preferences stay hidden in 00. The build chat drafts the wording for design review.
 
 **Notices.** Store in-app events with audience, source ID, safe label, creation time and per-member read status. Recheck grants at listing and activation. Deduplicate by event and member. Feed the same permitted events to 19's Since your last visit; first visit is empty. No external push or research email. Only invitation, sign-in, security/account change and password-reset templates can reach the mail worker. Templates accept typed account fields, not arbitrary text, notes, company labels or attachments. Send retention warnings in-app.
 
@@ -454,67 +498,6 @@ Keep the existing footer on all 14 messages: “Stock Research account email. Yo
 **Diagnostics.** Separate mandatory local technical logs from optional reporting. Use a closed event schema: UTC time rounded down to the minute, build, OS family/major, module, allowlisted event/category, elapsed-time bucket and random correlation ID. The buckets are under 100 ms, 100 ms to under 1 s, 1 s to under 10 s, 10 s to 60 s inclusive, and over 60 s. No raw exceptions, stack memory, screenshots, dumps, request bodies, paths, URLs, identifiers of people/teams/companies, names, tickers, file contents, provider data, AI text, passwords, keys or tokens. Apply at source including native, proxy and worker logs. Rotate locally at 1 MiB, keep five files; restrict access to the active OS user. Preview the exact sanitized bundle before explicit export.
 
 Use a first-party, schema-validated endpoint for optional diagnostics, not a third-party crash service. Off by default and off on unknown consent. An unclean-exit marker can generate a coarse crash event next launch, never a dump. Show the field list and sample before consent. Check consent at collection and dispatch; on opt-out stop collection, cancel unsent uploads and clear the optional queue. Reject unrecognized fields. Store accepted events separately, without cross-team identifiers, for at most 30 days from service receipt. Expire them by that deadline and exclude them from team backups. Do not rely on opt-in telemetry to measure uptime.
-
-### Interface text
-
-**Amendment 6 · Wording only.** Reviewed the English strings in [`desktop/ui/src/strings/en.ts`](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/bd1b2ffdbe8fbbe9f0f54d5b4e8ead2ddc27fbff/desktop/ui/src/strings/en.ts) and the Feature column in [`Limits.tsx`](https://github.com/ChibikeEchendu1/stock-research-desktop/blob/bd1b2ffdbe8fbbe9f0f54d5b4e8ead2ddc27fbff/desktop/ui/src/screens/settings/Limits.tsx) at `bd1b2ff`. Apart from the replacements below, every string in that file at that revision is approved as written. The texts this design already fixes, such as “Never synced · No offline access”, “Private draft · On this device” and the library empty state, are unchanged. The account emails and the team-limit labels and explanations stay as recorded above. Strings added later still need review.
-
-- Call the computer the app runs on **this device**, as My devices and this design's own texts do.
-- Show one work-status sentence per notice. If the message already says what happened to local work, don't add a generic `work.*` sentence. Add one only when it is true for the action: `work.pending_confirmation` refers to a research draft, so never add it to a team administration change.
-- Show a text saying local data was removed only after the section 6 purge has removed it.
-- `search.openLater` is a test-build placeholder, not release wording. Section 1 rules out shipping it.
-
-**Feature column.** Show the feature name below instead of its code. The registry keeps the codes. The names are the approved spec titles; if a later feature's design names its screen differently, update this column to match.
-
-| Stable ID | Feature |
-|---|---|
-| `offline_access` | Data protection and recovery |
-| `ai_conversation_lifetime` | AI research chat |
-| `implied_vs_reported_revenue` | Unit economics and customers |
-| `largest_holder`, `top_ten_holders` | Ownership and workforce |
-| `price_freshness` | Stock details and peer comparison |
-| `receivables_growth_gap`, `inventory_growth_gap`, `bookings_growth_gap`, `adjusted_eps_gap` | Financial history and red flags |
-| `terminal_value_share` | Discounted cash flow and sensitivity |
-| `valuation_methods_spread` | Valuation comparison |
-
-**Replacements.** Placeholders are unchanged.
-
-| Key | Reviewed text |
-|---|---|
-| `error.service.updateRequired` | This version can no longer connect securely. Your drafts are safe on this device. Update and restart to reconnect. |
-| `error.service.sessionEnded` | This device was signed out. Local copies and unshared drafts for your teams were removed from it. To continue, sign in again. It will appear as a new device in My devices. |
-| `outcome.session_ended` | This device was signed out. Local copies and unshared drafts for your teams were removed from it. To continue, sign in again. It will appear as a new device in My devices. |
-| `error.service.deviceSignedOut` | An Owner signed this device out of the team. Local copies and unshared drafts for this team were removed from it. Your other teams aren't affected. To return to this team, sign in again as a new device. |
-| `error.service.outcomeUnknown` | The team service had a problem, so we couldn't confirm whether your change was saved. Check whether it was saved before trying again. |
-| `error.service.denied` | You don't have permission to do that. Nothing was changed. Ask an Owner if you need access. |
-| `error.service.lastOwner` | A team needs at least one Owner. Nothing was changed. Offer ownership to another member and wait for them to accept, then try again. |
-| `error.service.noOwnerCanSignIn` | That change would leave no Owner able to sign in to the team. Nothing was changed. Keep a sign-in method that at least one Owner can use. |
-| `error.category.cursor_expired` | This device's copy of team data needs a full refresh. |
-| `work.removed` | Local copies and unshared drafts were removed. |
-| `error.local.draftOutOfOrder` | An older copy of your text arrived after a newer one, so it was skipped. Nothing was changed. Your newer text is kept. |
-| `error.local.storageFull` | This device is out of space, so editing is paused. Keep this window open, free up space, then retry. |
-| `error.local.storageFailed` | This device couldn't save your latest edits, so editing is paused. Retry to save them. |
-| `error.local.unavailable` | The app couldn't open its storage on this device, so private drafts can't be kept. Nothing was saved. Open Help for next steps. |
-| `draft.failed` | Editing is paused. Your text up to {time} is protected on this device. |
-| `draft.failedNone` | Editing is paused. None of your changes to this record are protected on this device yet. |
-| `draft.goToWriter` | Go to the editing window |
-| `sample.hint` | Test build only. Your text is kept as a private draft on this device. |
-| `recovery.notice.one` | 1 private draft on this device hasn’t been shared. Choose what to do with it. |
-| `recovery.notice.other` | {count} private drafts on this device haven’t been shared. Choose what to do with them. |
-| `recovery.localEdit` | Last edited on this device |
-| `recovery.discardBody` | The private draft will be erased from this device. This can’t be undone. The team version isn’t affected. |
-| `recovery.kept` | {title} stays a private draft on this device. |
-| `account.lastOwner` | You are the only Owner of {team}. Before you can leave, offer ownership to another member and wait for them to accept. |
-| `ownership.lastOwner` | You are the only Owner. Before you can step down or leave, offer ownership to another member and wait for them to accept. |
-| `account.deleteNote` | Deleting your account needs a recent sign-in and email confirmation, and continues in your web browser. Local copies and unshared drafts on all your devices will be erased. Work you shared stays with your teams, marked Former member. |
-| `leave.body` | You will lose access to {team} and its companies. Local copies and unshared drafts for this team will be removed from your devices when they next connect. To return, an Owner must invite you again. |
-| `signOut.body` | Signing out ends your session on this device for every team. Local copies and unshared drafts on this device will be erased. To come back, sign in again as a new device. |
-| `member.removeBody` | {member} will lose access to {team} and its companies. Local copies and unshared drafts for this team will be removed from their devices when they next connect. Research they already shared stays with the team. |
-| `grants.removeBody` | {member} will no longer be able to open {company}. Local copies and unshared drafts for it will be removed from their devices when they next connect. Research they already shared stays with the team. |
-| `ownership.stepDownBody` | You will stay a member with your current company access. You will no longer be able to restore earlier research versions or manage the team: its name, members, invitations, company access, ownership, sign-in rules and limits. |
-| `settings.timeZone` | Times show in this device's time zone ({zone}). |
-| `settings.personal.device` | Saved on this device until the team service can be reached. |
-| `limits.invalid.decimal` | Enter a number with up to {decimals} decimal places, using “{separator}” as the decimal separator. Don’t use thousands separators, spaces or signs. |
 
 ## 8. Installation, update and export components
 
