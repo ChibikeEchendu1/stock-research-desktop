@@ -104,7 +104,7 @@ These are listed in [Product decisions](decisions.md#open-decisions):
 |---|---|
 | Global data provider | Choose Twelve Data or EODHD after confirming seats, storage, attribution, exchange fees and distribution rights in writing |
 | AI and web search services | Choose services meeting the 03B requirements |
-| Technical approach | Confirm the desktop framework (Qt 6, Qt WebEngine and WebChannel with TypeScript and SQLite are candidates) and choose the shared service, sync, hosting and backups |
+| Technical approach | Selected in the approved [design 00](designs/foundations/00-app-foundations.md): a shared C++ core with React and TypeScript in WebView2 on Windows and WKWebView on macOS, SQLCipher locally, and an ASP.NET Core 10 and PostgreSQL 18 team service. Still open: the hosting provider and data region, which must be approved before any real deployment |
 | First release | Choose the smallest useful set of features and the later phases |
 
 ## Next step

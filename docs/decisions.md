@@ -41,5 +41,5 @@
 |---|---|
 | Global data provider | Twelve Data or EODHD, after confirming seats, storage, attribution, exchange fees and distribution rights in writing. |
 | AI and web search services | Select services meeting the 03B requirements: no training on team data, stated retention and processing location, and business terms. |
-| Technical approach | Qt 6, Qt WebEngine, Qt WebChannel, TypeScript and SQLite are candidates, not selections. Shared service, synchronization, hosting and backup services remain open. |
+| Technical approach | Selected in the approved [design 00](designs/foundations/00-app-foundations.md): a shared C++ core with React and TypeScript, shown in WebView2 on Windows and WKWebView on macOS; SQLCipher for local data; and an ASP.NET Core 10 and PostgreSQL 18 team service. Still open: the hosting provider and data region, which must be approved before any real deployment. |
 | First release | Choose the smallest useful set of features and later phases independently of the documentation order. |
